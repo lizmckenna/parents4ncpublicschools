@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Parents for North Carolina Public Schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  /* Forest palette (baked from the design tweaks) */
+  --paper:#E9E5CE;
+  --paper-2:#D9D5C0;
+  --ink:#1A2418;
+  --rose:#B25048;
+  --sun:#C99633;
+  --teal:#2F5E3D;
+  --plum:#3E4F6E;
+  --tangerine:#B05A2C;
+  --sky:#335A78;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(rgba(42,42,58,.05) 1px, transparent 1.4px),
+    radial-gradient(rgba(42,42,58,.035) 1px, transparent 1.2px);
+  background-size: 7px 7px, 13px 13px;
+  background-position: 0 0, 3px 3px;
+}
+img,svg{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+
+.display{font-family:"Archivo Narrow",sans-serif;font-weight:700;line-height:.92;letter-spacing:.005em;text-transform:uppercase}
+
+/* layout */
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+@media (max-width:720px){.wrap{padding:0 20px}}
+
+/* nav */
+nav.top{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:26px 0 4px;
+}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .mark{
+  width:52px;height:52px;flex:0 0 52px;border-radius:50%;
+  background:var(--rose);
+  position:relative;
+  display:grid;place-items:center;
+  transform:rotate(-4deg);
+}
+.logo .mark::before{
+  content:"";position:absolute;inset:6px;border-radius:50%;
+  background:var(--sun);
+}
+.logo .mark::after{
+  content:"";position:absolute;inset:14px;border-radius:50%;
+  background:var(--paper);
+}
+.logo .name{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:20px;letter-spacing:.01em;text-transform:uppercase;line-height:1.02;color:var(--ink);max-width:14ch}
+.logo .name small{display:block;font-family:"DM Sans",sans-serif;font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:.55;margin-top:4px}
+nav.top .contact{
+  font-size:14px;font-weight:500;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+}
+nav.top .contact:hover{text-decoration:underline;text-underline-offset:3px}
+nav.top .contact .pip{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+
+/* HERO */
+.hero{padding:50px 0 80px;position:relative;overflow:hidden}
+
+.hero-stack{
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;
+  font-size: clamp(56px, 9.2vw, 124px);
+  line-height:.92;
+  letter-spacing:.005em;
+  text-transform:uppercase;
+  margin: 18px 0 0;
+  position:relative;
+}
+.hero-stack .ln{display:flex;align-items:center;gap:.16em;flex-wrap:wrap}
+.hero-stack .ln + .ln{margin-top:.02em}
+
+.swatch{
+  display:inline-block;padding:.02em .14em .04em;
+  position:relative;
+}
+.swatch.rose{background:var(--rose);color:var(--paper)}
+.swatch.sun{background:var(--sun);color:var(--ink)}
+.swatch.teal{background:var(--teal);color:var(--paper)}
+.swatch.plum{color:var(--plum)}
+.swatch.tilt{transform:rotate(-1.6deg)}
+.swatch.tilt-r{transform:rotate(1.4deg)}
+
+.hero-intro-row{
+  display:grid;grid-template-columns: 1fr auto;align-items:end;gap:30px;
+  margin-bottom:14px;
+}
+@media (max-width:780px){.hero-intro-row{grid-template-columns:1fr}}
+.eyebrow{
+  font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.18em;
+  color:var(--ink);opacity:.7;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--ink);opacity:.4}
+
+.hero-note{
+  font-family:"DM Sans",sans-serif;font-weight:600;font-size:12px;line-height:1.45;
+  text-transform:uppercase;letter-spacing:.16em;
+  color:var(--ink);opacity:.55;max-width:240px;text-align:right;
+}
+.hero-cta{
+  display:inline-block;justify-self:end;
+  text-decoration:none;opacity:1;color:var(--paper);
+  background:var(--rose);padding:10px 18px;border-radius:999px;
+  letter-spacing:.06em;font-size:13px;
+  border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.hero-cta:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+
+/* hero body grid */
+.hero-body{
+  display:grid;grid-template-columns: 1.2fr 1fr;gap:60px;
+  margin-top:60px;align-items:start;
+}
+@media (max-width:980px){.hero-body{grid-template-columns:1fr;gap:36px}}
+
+.lede p{font-size:19px;line-height:1.6;margin:0 0 18px;max-width:54ch}
+.lede p strong{
+  background:linear-gradient(transparent 60%, color-mix(in srgb, var(--sun) 80%, transparent) 60%);
+  padding:0 2px;font-weight:600;
+}
+.lede .ballot{
+  background:var(--ink);color:var(--paper);
+  padding:1px 8px;display:inline;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  font-weight:500;
+}
+.lede .sig{
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  font-size:14px;color:var(--rose);
+  display:inline-flex;align-items:center;gap:10px;margin-top:6px;
+}
+.lede .sig::before{content:"";width:32px;height:2px;background:var(--rose)}
+
+/* decorative shapes */
+.deco{position:absolute;pointer-events:none}
+
+/* JOIN section */
+.join{padding:50px 0 60px;position:relative;overflow:hidden}
+.join-inner{
+  display:grid;grid-template-columns: 1.05fr 1fr;gap:60px;align-items:start;
+}
+@media (max-width:980px){.join-inner{grid-template-columns:1fr;gap:36px}}
+.join h2{
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.005em;
+  font-size:clamp(40px,5.5vw,78px);line-height:.92;
+  margin-bottom:20px;
+}
+.join h2 .a{color:var(--rose)}
+.join h2 .b{color:var(--teal)}
+.join h2 .c{color:var(--plum)}
+.join h2 .underline{
+  position:relative;display:inline-block;padding-bottom:.02em;
+}
+.join h2 .underline::after{
+  content:"";position:absolute;left:0;right:0;bottom:-.04em;height:.08em;
+  background:var(--sun);
+}
+.join .copy{font-size:18px;line-height:1.6;max-width:50ch;margin:0 0 16px}
+.join .copy strong{font-weight:600;background:linear-gradient(transparent 60%, rgba(241,200,75,.65) 60%);padding:0 2px}
+
+/* form */
+.form-card{
+  background:var(--paper);
+  border:3px solid var(--ink);
+  border-radius:24px;
+  padding:30px 28px;
+  position:relative;
+  box-shadow: 7px 7px 0 var(--sun);
+}
+.form-card .tab{
+  position:absolute;top:-16px;left:24px;
+  background:var(--teal);color:var(--paper);
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;
+  padding:8px 14px;border-radius:6px;
+  border:2px solid var(--ink);
+}
+.form-card h3{
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.01em;
+  font-size:32px;line-height:.95;margin:6px 0 4px;
+}
+.form-card .sub{
+  font-size:14px;font-weight:500;color:var(--ink);opacity:.75;margin:0 0 18px;
+}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{
+  font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--ink);opacity:.75;
+}
+.field label .opt{font-weight:500;opacity:.65;text-transform:none;letter-spacing:0}
+.field input{
+  font:inherit;font-size:16px;
+  padding:13px 14px;
+  border:2px solid var(--ink);background:var(--paper);
+  border-radius:12px;outline:none;color:var(--ink);
+  transition:box-shadow .12s ease, transform .12s ease;
+}
+.field input::placeholder{color:var(--ink);opacity:.35}
+.field input:focus{
+  box-shadow:3px 3px 0 var(--sun);transform:translate(-1px,-1px);
+}
+.field.error input{
+  border-color:var(--rose);
+  background: oklch(from var(--rose) 95% .03 h);
+}
+.field .err{
+  color:var(--rose);font-size:13px;font-weight:600;margin-top:2px;display:none;
+}
+.field.error .err{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+
+/* event checkbox */
+.event-check{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--paper-2);
+  border:2px solid var(--ink);
+  border-radius:14px;
+  padding:14px 16px;
+  margin:4px 0 4px;
+  cursor:pointer;
+}
+.event-check input[type=checkbox]{
+  width:22px;height:22px;flex:0 0 22px;
+  accent-color:var(--teal);
+  margin-top:2px;cursor:pointer;
+}
+.event-check .event-label{display:flex;flex-direction:column;gap:4px;line-height:1.35}
+.event-check .event-title{font-weight:600;font-size:15px;color:var(--ink)}
+.event-check .event-meta{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--ink);opacity:.65}
+
+/* honeypot — visible to bots, off-screen for humans */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0}
+
+.submit{
+  width:100%;
+  background:var(--ink);color:var(--paper);
+  border:3px solid var(--ink);
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;
+  padding:16px;border-radius:10px;
+  margin-top:14px;
+  box-shadow:5px 5px 0 var(--rose);
+  transition: transform .12s ease, box-shadow .12s ease;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+}
+.submit:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--rose)}
+.submit:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--rose)}
+.submit:disabled{opacity:.7;cursor:wait;transform:none;box-shadow:5px 5px 0 var(--rose)}
+.submit .arr{display:inline-block;transition:transform .15s ease}
+.submit:hover .arr{transform:translateX(4px)}
+.spinner{
+  display:inline-block;width:16px;height:16px;
+  border:2px solid currentColor;border-right-color:transparent;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  vertical-align:-2px;margin-right:8px;
+}
+@keyframes spin{ to{ transform:rotate(360deg) } }
+.fine{font-size:12px;line-height:1.5;color:var(--ink);opacity:.6;margin-top:12px;text-align:center}
+
+.success{text-align:center;padding:6px 0}
+.success .seal{
+  width:104px;height:104px;border-radius:50%;
+  background:var(--sun);color:var(--ink);
+  display:grid;place-items:center;margin:6px auto 16px;
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:54px;
+  position:relative;
+}
+.success .seal::after{content:"";position:absolute;inset:8px;border:2px dashed var(--ink);border-radius:50%;opacity:.5}
+.success h3{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.01em;font-size:40px;line-height:.95;margin-bottom:10px}
+.success .h{font-family:"DM Sans",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--rose);font-size:12px;display:inline-block;margin:4px 0 14px}
+.success p{font-size:16px;line-height:1.55;margin:0 auto 12px;max-width:36ch}
+.success .zoom-box{
+  background:var(--paper-2);border:2px solid var(--ink);border-radius:12px;
+  padding:14px 16px;margin:14px auto;max-width:36ch;
+  font-size:14px;line-height:1.5;text-align:left;
+}
+.success .zoom-box .zk{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--ink);opacity:.6;display:block;margin-bottom:4px}
+.success .again{
+  font-size:13px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;
+  margin-top:10px;background:transparent;border:none;text-decoration:underline;text-underline-offset:3px;color:var(--ink);
+}
+
+/* Post-submit "ready to do more" CTAs */
+.success .more-actions{
+  margin:22px auto 8px;max-width:380px;text-align:left;
+  border-top:2px dashed rgba(42,42,58,.25);padding-top:22px;
+}
+.success .more-actions-h{
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;font-size:13px;color:var(--rose);
+  text-align:center;margin-bottom:14px;
+}
+.success .more-actions-grid{display:flex;flex-direction:column;gap:10px}
+.success .more-actions-btn{
+  display:block;padding:14px 16px;border-radius:10px;
+  background:var(--paper-2);border:2px solid var(--ink);
+  color:var(--ink);text-decoration:none;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.success .more-actions-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--rose)}
+.success .more-actions-btn .ma-title{
+  display:block;font-family:"Archivo Narrow",sans-serif;font-weight:700;
+  text-transform:uppercase;letter-spacing:.02em;font-size:15px;line-height:1.15;
+}
+.success .more-actions-btn .ma-sub{
+  display:block;font-size:13px;line-height:1.4;margin-top:4px;opacity:.75;
+}
+
+/* footer */
+footer{
+  padding:60px 0 32px;margin-top:30px;
+  border-top:2px dashed rgba(42,42,58,.25);
+  position:relative;
+}
+footer .row{
+  display:grid;grid-template-columns: 1.2fr 1fr;gap:30px;align-items:end;
+}
+@media (max-width:780px){footer .row{grid-template-columns:1fr}}
+footer .big{
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.005em;
+  font-size:clamp(36px,5.5vw,68px);
+  line-height:.92;
+}
+footer .big .b{color:var(--plum)}
+footer .big .r{color:var(--rose)}
+footer .contact-block{font-size:15px;line-height:1.6}
+footer .contact-block a{
+  display:inline-block;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;
+}
+footer .legal{
+  margin-top:30px;padding-top:14px;
+  border-top:1px solid rgba(42,42,58,.18);
+  font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.55;
+}
+
+section{position:relative}
+section > .wrap{position:relative;z-index:1}
+
+@media (max-width:560px){
+  nav.top{padding-top:18px;gap:12px}
+  .logo .name{font-size:13px;max-width:11ch}
+  .logo .mark{width:44px;height:44px;flex:0 0 44px}
+  .logo .name small{display:none}
+}
+@media (max-width:420px){
+  .logo .name{display:none}
+  .nav-links .social{display:none}
+  .nav-links .donate-btn{font-size:13px;padding:8px 14px}
+  .nav-links .donate-btn svg{width:16px;height:16px;margin-right:5px}
+}
+
+/* JUMP-NAV */
+nav.top{flex-wrap:wrap;row-gap:14px}
+.nav-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{
+  font-family:"Archivo Narrow",sans-serif;
+  font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  text-decoration:none;color:var(--ink);
+  padding:10px 18px;
+  background:var(--paper);
+  border:1.5px solid var(--ink);border-radius:999px;
+  transition:background 0.15s, color 0.15s, transform 0.15s;
+  white-space:nowrap;
+}
+.nav-links a:hover{background:var(--rose);color:#fff;border-color:var(--rose);transform:translateY(-1px)}
+.nav-links .donate-btn{
+  display:inline-flex;align-items:center;
+  background:var(--teal);color:#fff;
+  border:2px solid var(--ink);
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  font-size:14px;padding:9px 18px;border-radius:999px;
+  text-decoration:none;
+  box-shadow:2px 2px 0 var(--ink);
+  transition:transform .12s, box-shadow .12s, background .12s;
+}
+.nav-links .donate-btn:hover{
+  background:var(--rose);color:#fff;border-color:var(--ink);
+  transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink);
+}
+@media (max-width:780px){
+  nav.top{padding:18px 0 4px}
+  .nav-links{width:100%;justify-content:center;gap:8px}
+  .nav-links a{font-size:13px;padding:9px 14px;letter-spacing:.05em}
+}
+@media (max-width:420px){
+  .nav-links a{font-size:12px;padding:8px 12px}
+}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+
+/* REGIONAL LAUNCHES banner */
+.launches-banner{padding:48px 0 0}
+.launches-banner .lb-card{
+  display:block;background:var(--plum);border:2px solid var(--ink);border-radius:14px;
+  padding:28px 30px;text-decoration:none;color:var(--paper);
+  box-shadow:6px 6px 0 var(--ink);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.launches-banner .lb-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.launches-banner .lb-eyebrow{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);margin-bottom:8px}
+.launches-banner .lb-headline{font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.95;font-size:clamp(26px,4vw,38px);margin:0 0 10px;color:var(--paper)}
+.launches-banner .lb-lede{font-size:15.5px;line-height:1.5;margin:0 0 14px;max-width:62ch;color:var(--paper)}
+.launches-banner .lb-cta{display:inline-block;font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:14px;padding:10px 18px;background:var(--sun);color:var(--ink);border-radius:999px}
+
+/* UPCOMING EVENTS section */
+.events-section{padding:60px 0;background:var(--paper-2)}
+.events-section .header-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;margin-bottom:32px}
+.events-section h2{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(32px,5vw,52px);line-height:.95;margin:0;letter-spacing:.005em}
+.events-section .all-link{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);padding:10px 18px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);transition:background 0.15s, color 0.15s}
+.events-section .all-link:hover{background:var(--ink);color:var(--paper)}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.events-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.events-grid{grid-template-columns:1fr}}
+.event-mini{
+  background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;
+  padding:18px;text-decoration:none;color:inherit;display:block;
+  transition:transform 0.15s, box-shadow 0.15s;
+}
+.event-mini:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+.event-mini .ribbon{display:inline-block;font-family:"DM Sans",sans-serif;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:white;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.event-mini .ribbon.emergency-meeting{background:var(--plum)}
+.event-mini .ribbon.amplifier{background:var(--rose)}
+.event-mini .ribbon.house-meeting{background:var(--sun);color:var(--ink)}
+.event-mini .ribbon.parent-power-camp{background:var(--tangerine)}
+.event-mini .ribbon.know-your-neighbor{background:var(--teal)}
+.event-mini .em-date{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:22px;line-height:1;margin-bottom:4px}
+.event-mini .em-title{font-family:"DM Sans",sans-serif;font-size:15px;font-weight:600;line-height:1.3;margin-bottom:6px}
+.event-mini .em-meta{font-size:13px;color:var(--ink);opacity:.7;line-height:1.4}
+.event-mini .em-cta{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--rose);border-bottom:2px solid var(--rose);padding-bottom:1px}
+
+/* TOOLKIT section */
+.toolkit-section{padding:60px 0 80px}
+.toolkit-section .header-row{margin-bottom:14px}
+.toolkit-section h2{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(32px,5vw,52px);line-height:.95;margin:0 0 14px;letter-spacing:.005em}
+.toolkit-section .intro{font-size:17px;line-height:1.55;max-width:62ch;margin:0 0 36px;color:var(--ink)}
+.tk-group{margin:0 0 56px}
+.tk-group .group-label{
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;
+  font-size:clamp(28px,4.4vw,46px);line-height:1;letter-spacing:.005em;
+  text-transform:uppercase;color:var(--ink);opacity:1;
+  margin:0 0 22px;padding-left:0;
+  display:flex;align-items:center;gap:14px;
+}
+.tk-group .group-label::before{
+  content:"";width:46px;height:6px;background:var(--rose);border-radius:3px;flex:0 0 46px;
+}
+.tk-group.g-loss .group-label::before{background:var(--sun)}
+.tk-group.g-background .group-label::before{background:var(--teal)}
+.tk-group.g-action .group-label::before{background:var(--plum)}
+.tk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media (max-width:760px){.tk-grid{grid-template-columns:1fr}}
+.tk-card{
+  border:2px solid var(--ink);border-radius:14px;
+  padding:24px 26px;text-decoration:none;display:block;
+  transition:transform 0.15s, box-shadow 0.15s;
+  position:relative;
+}
+.tk-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,0.18)}
+.tk-card .tk-type{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;opacity:.85}
+.tk-card h3{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:23px;line-height:1.12;margin:0 0 10px;text-transform:uppercase;letter-spacing:.005em}
+.tk-card p{font-size:14.5px;line-height:1.5;margin:0 0 14px}
+.tk-card .tk-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-bottom:2px solid currentColor;padding-bottom:2px;letter-spacing:.02em}
+.tk-card .tk-link::after{content:"↗";font-weight:400}
+
+/* color variants — color cycles through cards */
+.tk-card.c-rose{background:var(--rose);color:#fff}
+.tk-card.c-sun{background:var(--sun);color:var(--ink)}
+.tk-card.c-teal{background:var(--teal);color:#fff}
+.tk-card.c-plum{background:var(--plum);color:#fff}
+.tk-card.c-tangerine{background:var(--tangerine);color:#fff}
+.tk-card.c-sky{background:var(--sky);color:#fff}
+.tk-card.c-paper{background:var(--paper-2);color:var(--ink)}
+.tk-card.featured{border-width:3px;transform:scale(1.01)}
+.tk-card.featured:hover{transform:translateY(-3px) scale(1.01)}
+
+/* SOCIAL icon links — proper filled brand badges */
+.social{display:inline-flex;align-items:center;gap:10px}
+.social a{
+  width:40px;height:40px;flex:0 0 40px;border-radius:50%;
+  display:grid;place-items:center;
+  padding:0;line-height:0;color:#fff;border:none;
+  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+/* keep nav pill styles from leaking onto the round social badges */
+.nav-links .social a{padding:0;border:none;background:none}
+.nav-links .social a.fb{background:#1877F2}
+.nav-links .social a.ig{background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)}
+.nav-links .social a:hover{color:#fff;border:none;transform:translateY(-2px)}
+.social a.fb{background:#1877F2}
+.social a.ig{background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)}
+.social a:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.20);filter:saturate(1.1)}
+.social svg{width:21px;height:21px;display:block}
+.social .lbl{
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;
+  letter-spacing:.14em;font-size:12px;opacity:.6;margin-right:2px;color:var(--ink);
+}
+.nav-links .social{margin-left:6px}
+footer .social{display:flex;margin-top:18px}
+footer .contact-block .social a{
+  display:grid;place-items:center;width:40px;height:40px;
+  padding:0;line-height:0;text-decoration:none;border-radius:50%;
+}
+footer .contact-block .social a svg{width:21px;height:21px}
+
+/* PFMPS logo override — swap CSS-drawn circle for the real PNG logo + enlarge sitewide */
+.mark, .logo .mark, .mini-nav .mark,
+header.brand .logo, .brand-mark {
+  background-image: url('/brand/logo-circle-256.png') !important;
+  background-color: transparent !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+  width: 160px !important;
+  height: 160px !important;
+  flex: 0 0 160px !important;
+}
+.mini-nav .mark { width: 130px !important; height: 130px !important; flex: 0 0 130px !important; }
+.mh-mark {
+  background-image: url('/brand/logo-circle-256.png') !important;
+  background-color: transparent !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+}
+.mark::before, .mark::after,
+.logo .mark::before, .logo .mark::after,
+.mini-nav .mark::before, .mini-nav .mark::after,
+.mh-mark::before, .mh-mark::after,
+header.brand .logo::before, header.brand .logo::after,
+header.brand .logo .ring, header.brand .logo .dot,
+.brand-mark::before, .brand-mark::after {
+  display: none !important;
+  background: transparent !important;
+}
+/* Hide brand-name text next to the logo sitewide */
+.logo .name, header.brand .brand-name, .mini-nav .name, nav.top .brand-name { display: none !important; }
+</style>
+<link rel="icon" href="/brand/logo-circle-96.png" type="image/png">
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="top">
+    <div class="logo">
+      <div class="mark" aria-hidden="true"></div>
+      <div class="name">Parents for North Carolina Public Schools</div>
+    </div>
+    <div class="nav-links">
+      <a class="donate-btn" href="https://secure.actblue.com/donate/YOUR-ACTBLUE-PAGE" target="_blank" rel="noopener" aria-label="Donate via ActBlue">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:18px;height:18px;margin-right:7px;vertical-align:-3px"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        Donate
+      </a>
+      <span class="social">
+        <a class="fb" href="https://www.facebook.com/parents4ncpublicschools/" target="_blank" rel="noopener" aria-label="Parents for North Carolina Public Schools on Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+        </a>
+        <a class="ig" href="https://www.instagram.com/parents4ncpublicschools" target="_blank" rel="noopener" aria-label="Parents for North Carolina Public Schools on Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069ZM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg>
+        </a>
+      </span>
+    </div>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="deco" style="top:60px;right:-60px;width:220px;height:220px;opacity:.9" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="80" fill="none" stroke="var(--teal)" stroke-width="4" stroke-dasharray="3 9"/>
+    <circle cx="100" cy="100" r="50" fill="var(--sun)" opacity=".75"/>
+  </svg>
+  <svg class="deco" style="bottom:-30px;left:-40px;width:180px;height:180px;opacity:.85" viewBox="0 0 100 100" aria-hidden="true">
+    <g>
+      <circle cx="20" cy="50" r="14" fill="var(--rose)"/>
+      <circle cx="50" cy="50" r="14" fill="var(--plum)"/>
+      <circle cx="80" cy="50" r="14" fill="var(--tangerine)"/>
+    </g>
+  </svg>
+
+  <div class="wrap">
+    <div class="hero-intro-row">
+      <div class="eyebrow">a parent-organized movement</div>
+      <a class="hero-note hero-cta" href="/remind-me/">Remind me to vote →</a>
+    </div>
+
+    <h1 class="hero-stack">
+      <span class="ln"><span class="swatch sun tilt">Our kids.</span></span>
+      <span class="ln"><span class="swatch plum">Our schools.</span></span>
+      <span class="ln"><span class="swatch rose tilt-r">Our future.</span></span>
+    </h1>
+  </div>
+</section>
+
+<!-- THE MESSAGE -->
+<section class="join" id="signup">
+  <svg class="deco" style="right:-50px;top:30px;width:160px;height:160px;opacity:.8" viewBox="0 0 100 100" aria-hidden="true">
+    <g transform="rotate(12 50 50)">
+      <rect x="14" y="14" width="72" height="72" fill="var(--rose)" opacity=".9"/>
+      <rect x="26" y="26" width="48" height="48" fill="var(--sun)"/>
+      <circle cx="50" cy="50" r="14" fill="var(--paper)"/>
+    </g>
+  </svg>
+
+  <div class="wrap join-inner">
+    <div>
+      <h2>
+        <span class="a underline">Our kids</span><br/>
+        are worth<br/>
+        investing <span class="c">in.</span>
+      </h2>
+      <div class="lede">
+        <p>When public school parents across North Carolina come together, <strong>we can ensure strong public schools for our kids.</strong></p>
+        <p>Right now, our schools are underfunded, and there's potential for it to get much worse as <span class="ballot">Amendment X heads to the ballot in 2026</span> to decide if North Carolina should repeal the income tax. If Amendment X passes, our schools will see significant cuts to their budgets. The worst hitting rural and small-town schools.</p>
+        <p>Join with us to fight back and make it clear that our kids are worth investing in.</p>
+        <p>To find out more, connect with a parent team in your region, and learn how to take action, contact <a href="mailto:info@parents4ncpublicschools.org" style="font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px">info@parents4ncpublicschools.org</a>.</p>
+        <span class="sig">Parents across North Carolina</span>
+      </div>
+    </div>
+
+    <div id="formMount">
+      <form class="form-card" id="signupForm" novalidate>
+        <span class="tab">Join us</span>
+        <h3>Sign up for our next onboarding.</h3>
+        <p class="sub">Join us on Zoom to learn what's on the line for North Carolina public schools, what it means for your district, and how we're organizing to win.</p>
+
+        <!-- honeypot -->
+        <div class="hp" aria-hidden="true">
+          <label for="hp-website">Website</label>
+          <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="row2">
+          <div class="field" data-field="first">
+            <label for="f-first">First name</label>
+            <input type="text" id="f-first" name="first" autocomplete="given-name" required />
+            <span class="err"></span>
+          </div>
+          <div class="field" data-field="last">
+            <label for="f-last">Last name</label>
+            <input type="text" id="f-last" name="last" autocomplete="family-name" required />
+            <span class="err"></span>
+          </div>
+        </div>
+
+        <div class="field" data-field="phone">
+          <label for="f-phone">Phone</label>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel" required />
+          <span class="err"></span>
+        </div>
+
+        <div class="field" data-field="email">
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" name="email" autocomplete="email" placeholder="you@email.com" required />
+          <span class="err"></span>
+        </div>
+
+        <div class="row2">
+          <div class="field" data-field="zip">
+            <label for="f-zip">Zip</label>
+            <input type="text" id="f-zip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" pattern="\d{5}" required />
+            <span class="err"></span>
+          </div>
+          <div class="field" data-field="school">
+            <label for="f-school">School <span class="opt">— optional</span></label>
+            <input type="text" id="f-school" name="school" placeholder="e.g. [example school]" />
+            <span class="err"></span>
+          </div>
+        </div>
+
+        <div class="field" data-field="district">
+          <label for="f-district">School district <span class="opt">— optional</span></label>
+          <input type="text" id="f-district" name="district" list="district-list" placeholder="Start typing your district…" autocomplete="off" />
+          <datalist id="district-list"></datalist>
+          <span class="err"></span>
+        </div>
+
+        <label class="event-check">
+          <input type="checkbox" name="signup_event" class="signup-event-cb" value="NEXT_ONBOARDING_EVENT_LABEL" checked />
+          <span class="event-label">
+            <span class="event-title">Sign me up for the next onboarding</span>
+            <span class="event-meta">Tue · June 23 · 7:30—8:30 PM CT · Zoom</span>
+          </span>
+        </label>
+        <label class="event-check">
+          <input type="checkbox" name="wants_vote_reminder" id="f-wants-vote-reminder" />
+          <span class="event-label">
+            <span class="event-title">Remind me to vote.</span>
+            <span class="event-meta">Three texts before [ELECTION DATE] — when early voting opens, the day before, and the day of.</span>
+          </span>
+        </label>
+
+        <div class="field" data-field="recruited_by">
+          <label for="f-recruiter">Who told you about this event? <span class="opt">— optional</span></label>
+          <input type="text" id="f-recruiter" name="recruited_by" placeholder="Their name" />
+          <span class="err"></span>
+        </div>
+
+        <button class="submit" type="submit">
+          Sign me up <span class="arr">→</span>
+        </button>
+        <div class="fine">By signing up, you'll join the Parents for North Carolina Public Schools list. If the box above is checked, we'll email you the Zoom link and a calendar invite.</div>
+      </form>
+
+      <div class="form-card" id="signupSuccess" style="display:none">
+        <span class="tab">You're in</span>
+        <div class="success">
+          <div class="seal" aria-hidden="true">✓</div>
+          <h3 id="successHead">Thanks.</h3>
+          <div class="h" id="successKicker">See you June 23.</div>
+          <p id="successBody">We'll email the Zoom link and a calendar invite before the meeting.</p>
+          <div class="zoom-box" id="zoomBox">
+            <span class="zk">June 23 No on X onboarding</span>
+            <span>Tue, June 23 · 7:30—8:30 PM CT · Zoom. The Zoom link is on its way by email.</span>
+          </div>
+
+          <div class="more-actions">
+            <div class="more-actions-h">Ready to do more?</div>
+            <div class="more-actions-grid">
+              <a class="more-actions-btn" href="/remind-me/">
+                <span class="ma-title">Get a vote reminder</span>
+                <span class="ma-sub">Three texts before the [ELECTION DATE] vote — when early voting opens, the day before, and the day of.</span>
+              </a>
+              <a class="more-actions-btn" href="/amendmentX/">
+                <span class="ma-title">Make a commitment</span>
+                <span class="ma-sub">Pick how you'll help — share, talk to neighbors, host a meeting.</span>
+              </a>
+              <a class="more-actions-btn" href="/trainings/">
+                <span class="ma-title">Sign up for a training</span>
+                <span class="ma-sub">House meetings, amplifier trainings, more onboarding sessions.</span>
+              </a>
+              <a class="more-actions-btn" href="/flyer/">
+                <span class="ma-title">Print &amp; share the flyer</span>
+                <span class="ma-sub">Half-page flyer for dismissal lines and bulletin boards.</span>
+              </a>
+            </div>
+          </div>
+
+          <button class="again" type="button" id="signupReset">Add another parent</button>
+        </div>
+      </div>
+
+      <div class="form-card" id="signupError" style="display:none">
+        <span class="tab">Hmm</span>
+        <div class="success">
+          <h3>That didn't go through.</h3>
+          <p id="errorMsg">Something went sideways on our end. Try again in a moment.</p>
+          <button class="again" type="button" id="errorRetry">Try again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGIONAL LAUNCHES BANNER -->
+<section class="launches-banner">
+  <div class="wrap">
+    <a href="/launches/" class="lb-card">
+      <div class="lb-text">
+        <div class="lb-eyebrow">Regional launches</div>
+        <h2 class="lb-headline">Find the launch near you.</h2>
+        <p class="lb-lede">Regional launches across [Your State] — find the one near you and RSVP.</p>
+      </div>
+      <span class="lb-cta">See launches &amp; RSVP →</span>
+    </a>
+  </div>
+</section>
+
+<!-- UPCOMING EVENTS -->
+<section class="events-section" id="events">
+  <div class="wrap">
+    <div class="header-row">
+      <h2>Upcoming events</h2>
+      <a class="all-link" href="/trainings/">See all trainings →</a>
+    </div>
+    <div class="events-grid" id="home-events-grid"></div>
+  </div>
+</section>
+
+<!-- TOOLKIT & RESOURCES -->
+<section class="toolkit-section" id="toolkit">
+  <div class="wrap">
+    <div class="header-row">
+      <h2>Toolkit &amp; resources</h2>
+    </div>
+    <p class="intro">Everything you need to understand Amendment X, see what your district stands to lose, and start a conversation in your community. A formal toolkit is in the works — these are the resources our team is using right now.</p>
+
+    <div class="tk-group g-loss">
+      <div class="group-label">What your district stands to lose</div>
+      <div class="tk-grid">
+        <a class="tk-card c-sun featured" href="/by-district/">
+          <div class="tk-type">Interactive · [N] NC districts</div>
+          <h3>Find your school district's funding at risk</h3>
+          <p>Type your district to see its per-student funding breakdown, with the state-funded portion highlighted — that's the share Amendment X puts at risk.</p>
+          <span class="tk-link">Look up your district →</span>
+        </a>
+        <a class="tk-card c-rose" href="https://YOUR-NC-BUDGET-ANALYSIS.example.com" target="_blank" rel="noopener">
+          <div class="tk-type">Analysis · North Carolina Budget Project</div>
+          <h3>Schools face an 18% cut</h3>
+          <p>The North Carolina Budget Project's analysis showing public schools could lose $X.X billion statewide, with the deepest cuts hitting rural and small-town districts.</p>
+          <span class="tk-link">Read the analysis</span>
+        </a>
+        <a class="tk-card c-tangerine" href="https://docs.google.com/spreadsheets/d/1nnjWMbCLlkzxeFgzgS42XuY9YJtwu7AlnWr4NC0XIyU/edit?gid=2032602862#gid=2032602862" target="_blank" rel="noopener">
+          <div class="tk-type">Copyable table</div>
+          <h3>District loss table (copy &amp; paste)</h3>
+          <p>The NC Budget Project numbers in a clean table format you can copy into a flyer, email, or social post.</p>
+          <span class="tk-link">Open the table</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="tk-group g-background">
+      <div class="group-label">Background on the amendment</div>
+      <div class="tk-grid">
+        <a class="tk-card c-teal" href="https://YOUR-NC-BUDGET-ANALYSIS.example.com" target="_blank" rel="noopener">
+          <div class="tk-type">Topline summary</div>
+          <h3>Amendment X in plain language</h3>
+          <p>North Carolina Budget Project's topline summary of what Amendment X would do, who pays, and who benefits.</p>
+          <span class="tk-link">Read the summary</span>
+        </a>
+        <a class="tk-card c-plum" href="/ballot-language/">
+          <div class="tk-type">Document</div>
+          <h3>Official ballot language</h3>
+          <p>The exact text of Amendment X as it will appear on the [ELECTION DATE] ballot, with the fiscal note.</p>
+          <span class="tk-link">Read the ballot text</span>
+        </a>
+        <a class="tk-card c-sun" href="/assets/NOon5-1pager.pdf" target="_blank" rel="noopener">
+          <div class="tk-type">Print &amp; share</div>
+          <h3>NO on X one-pager</h3>
+          <p>The full case against Amendment X on a single page. Print it, share it, hand it out at the playground or summer pickup.</p>
+          <span class="tk-link">Download PDF →</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="tk-group g-action">
+      <div class="group-label">Take action</div>
+      <div class="tk-grid">
+        <a class="tk-card c-rose" href="/amendmentX/">
+          <div class="tk-type">Sign up</div>
+          <h3>Make a commitment</h3>
+          <p>Join the Amplifier list, host a house meeting, attend Parent Power Camp, or ask your school board to pass a resolution. Pick how you want to fight back.</p>
+          <span class="tk-link">Sign up</span>
+        </a>
+        <a class="tk-card c-sun" href="https://YOUR-STATE-SOS-BALLOT-LANGUAGE.example.com" target="_blank" rel="noopener">
+          <div class="tk-type">Deadline: [REGISTRATION DEADLINE]</div>
+          <h3>Check your voter registration</h3>
+          <p>You must be registered by [REGISTRATION DEADLINE] to vote in the [ELECTION DATE] election. Confirm your status (or register) at the North Carolina Secretary of State's site.</p>
+          <span class="tk-link">Check now →</span>
+        </a>
+        <a class="tk-card c-plum" href="/trainings/">
+          <div class="tk-type">Trainings</div>
+          <h3>Get trained</h3>
+          <p>Amplifier, House Meeting, and Know Your Neighbor trainings throughout June and July. Pick the dates that work for you.</p>
+          <span class="tk-link">See upcoming trainings</span>
+        </a>
+        <a class="tk-card c-teal" href="https://secure.actblue.com/donate/YOUR-ACTBLUE-PAGE" target="_blank" rel="noopener">
+          <div class="tk-type">Donate · ActBlue</div>
+          <h3>Chip in to fund this fight</h3>
+          <p>Every dollar pays for postcards, phonebanks, childcare at our meetings, and the trainings that turn parents into organizers. Defeating Amendment X takes resources. Pitch in what you can.</p>
+          <span class="tk-link">Donate now</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="big">
+        Parents for <span class="b">North Carolina</span><br/>
+        <span class="r">Public Schools.</span>
+      </div>
+      <div class="contact-block">
+        Reach the team at<br/>
+        <a href="mailto:info@parents4ncpublicschools.org">info@parents4ncpublicschools.org</a>
+        <div class="social">
+          <span class="lbl">Follow along</span>
+          <a class="fb" href="https://www.facebook.com/parents4ncpublicschools/" target="_blank" rel="noopener" aria-label="Parents for North Carolina Public Schools on Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+          </a>
+          <a class="ig" href="https://www.instagram.com/parents4ncpublicschools" target="_blank" rel="noopener" aria-label="Parents for North Carolina Public Schools on Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069ZM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="legal"><a href="/parent-leaders/" style="color:inherit;opacity:.85;text-decoration:underline;text-underline-offset:3px">Meet the parent leaders behind this campaign →</a></div>
+    <div class="legal">Paid for by Parents for North Carolina Public Schools, [TREASURER NAME]</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const ENDPOINT = "https://YOUR-FORM-ENDPOINT.example.com/training-signup";
+  const NEXT_ONBOARDING_LABEL = "NEXT_ONBOARDING_EVENT_LABEL";
+  const NEXT_ONBOARDING_PRETTY = "Next onboarding (set in trainings/EVENTS)";
+  const NEXT_ONBOARDING_WHEN = "Date/time TBD · Zoom";
+
+  // Pre-warm the Cloudflare Worker so the first real submit doesn't pay cold-start latency.
+  // OPTIONS preflight doesn't write any data, just primes the isolate.
+  try {
+    fetch(ENDPOINT, { method: "OPTIONS" }).catch(function(){});
+  } catch(_) {}
+
+  const form = document.getElementById("signupForm");
+  const successEl = document.getElementById("signupSuccess");
+  const errorEl = document.getElementById("signupError");
+  const submitBtn = form.querySelector(".submit");
+
+  // Phone formatter — live as user types. 6508670950 → (650) 867-0950.
+  // Storage side strips formatting on submit (see data.phone below).
+  function formatPhone(raw){
+    const d = (raw || "").replace(/\D/g, "").slice(0, 11);
+    if(d.length === 0) return "";
+    // 11 digits starting with 1 → +1 (XXX) XXX-XXXX
+    if(d.length === 11 && d[0] === "1") {
+      return "+1 (" + d.slice(1,4) + ") " + d.slice(4,7) + "-" + d.slice(7,11);
+    }
+    if(d.length <= 3) return d;
+    if(d.length <= 6) return "(" + d.slice(0,3) + ") " + d.slice(3);
+    return "(" + d.slice(0,3) + ") " + d.slice(3,6) + "-" + d.slice(6,10);
+  }
+  const phoneInput = document.getElementById("f-phone");
+  phoneInput.addEventListener("input", function(){
+    const caretAtEnd = this.selectionStart === this.value.length;
+    const formatted = formatPhone(this.value);
+    this.value = formatted;
+    if(caretAtEnd) this.setSelectionRange(formatted.length, formatted.length);
+  });
+
+  // North Carolina school districts autocomplete (shared with /remind-me/)
+  const NC_DISTRICTS = [
+    "Sample County Schools",
+    "Capital City Public Schools",
+    "Mountain Region Schools",
+    // Replace this list with your state's school districts, or load from data/districts.json.
+  ];
+  const dlist = document.getElementById('district-list');
+  if(dlist){
+    NC_DISTRICTS.forEach(d => {
+      const o = document.createElement('option');
+      o.value = d;
+      dlist.appendChild(o);
+    });
+  }
+
+  function setError(name, msg){
+    const wrap = form.querySelector('[data-field="'+name+'"]');
+    if(!wrap) return;
+    wrap.classList.add("error");
+    wrap.querySelector(".err").textContent = msg;
+  }
+  function clearErrors(){
+    form.querySelectorAll(".field.error").forEach(el => {
+      el.classList.remove("error");
+      el.querySelector(".err").textContent = "";
+    });
+  }
+
+  function validate(data, signupForEvent){
+    const errs = {};
+    if(!data.first.trim()) errs.first = "Required";
+    if(!data.last.trim()) errs.last = "Required";
+    if(!data.phone || data.phone.length < 10) errs.phone = "Phone required";
+    // Training-signup worker requires email + zip when signing up for an event
+    if(signupForEvent && !data.email) errs.email = "Email required to send Zoom link";
+    if(data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errs.email = "Enter a valid email";
+    if(signupForEvent && !data.zip) errs.zip = "Zip required";
+    if(data.zip && !/^\d{5}$/.test(data.zip)) errs.zip = "5 digits";
+    return errs;
+  }
+
+  function showSuccess(submitted, signupForEvent, wantsRemind){
+    form.style.display = "none";
+    errorEl.style.display = "none";
+    successEl.style.display = "block";
+
+    const first = submitted.first || "you";
+    const evts = submitted.events || [];
+    const niceDates = evts.map(e => e.split(" No on X")[0]).join(" · ");
+    document.getElementById("successHead").textContent = "Thanks, " + first + ".";
+
+    if(signupForEvent && wantsRemind){
+      document.getElementById("successKicker").textContent = "See you " + niceDates + ".";
+      document.getElementById("successBody").textContent =
+        "Calendar invite + Zoom link on the way by email. We'll also text you three times before [ELECTION DATE] with vote reminders.";
+    } else if(signupForEvent){
+      document.getElementById("successKicker").textContent = "See you " + niceDates + ".";
+      document.getElementById("successBody").textContent =
+        "We'll email the Zoom link and a calendar invite before the meeting.";
+    } else if(wantsRemind){
+      document.getElementById("successKicker").textContent = "You're on the list.";
+      document.getElementById("successBody").textContent =
+        "We'll text you three times before [ELECTION DATE] — when early voting opens, the day before, and the day of.";
+    }
+
+    const zb = document.getElementById("zoomBox");
+    if(signupForEvent && zb){
+      const zk = zb.querySelector(".zk");
+      const zbDetail = zb.querySelector("span:not(.zk)");
+      if(zk) zk.textContent = niceDates + " No on X onboarding";
+      if(zbDetail) zbDetail.textContent = "7:30—8:30 PM CT · Zoom. Calendar invite & link on the way by email.";
+      zb.style.display = "block";
+    } else if(zb){
+      zb.style.display = "none";
+    }
+
+    window.scrollTo({top: successEl.getBoundingClientRect().top + window.scrollY - 40, behavior:"smooth"});
+  }
+
+  function showError(msg){
+    document.getElementById("errorMsg").textContent = msg || "Something went sideways on our end. Try again in a moment.";
+    form.style.display = "none";
+    successEl.style.display = "none";
+    errorEl.style.display = "block";
+  }
+
+  document.getElementById("signupReset").addEventListener("click", function(){
+    form.reset();
+    successEl.style.display = "none";
+    form.style.display = "block";
+    form.querySelector('input[name="first"]').focus();
+  });
+  document.getElementById("errorRetry").addEventListener("click", function(){
+    errorEl.style.display = "none";
+    form.style.display = "block";
+  });
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    clearErrors();
+
+    const pickedEvents = Array.from(form.querySelectorAll('.signup-event-cb:checked')).map(cb => cb.value);
+    const signupForEvent = pickedEvents.length > 0;
+    const wantsRemind = !!form.wants_vote_reminder.checked;
+    const recruiter = (form.recruited_by && form.recruited_by.value || "").trim();
+
+    // NOTE: recruited_by is captured client-side but NOT sent to the worker yet —
+    // the worker has a known bug writing recruited_by to a linked Airtable column.
+    // We bake the recruiter name into the source field as a temporary fix so the
+    // info isn't lost. Once the worker is patched, swap back to recruited_by:recruiter.
+    const sourceWithRecruiter = recruiter
+      ? `parents4ncpublicschools homepage · recruited by ${recruiter}`
+      : "parents4ncpublicschools homepage";
+
+    const data = {
+      first: form.first.value.trim(),
+      last: form.last.value.trim(),
+      phone: form.phone.value.replace(/\D/g, ""),
+      email: form.email.value.trim(),
+      zip: form.zip.value.trim(),
+      school: form.school ? form.school.value.trim() : "",
+      district: form.district ? form.district.value.trim() : "",
+      events: pickedEvents,
+      source: sourceWithRecruiter,
+      website: form.website.value // honeypot — must be empty
+    };
+
+    // At least one box must be checked — otherwise there's nothing to do
+    if(!signupForEvent && !wantsRemind){
+      setError("phone", "Pick at least one — the onboarding call or vote reminders");
+      return;
+    }
+
+    const errs = validate(data, signupForEvent);
+    if(Object.keys(errs).length){
+      Object.entries(errs).forEach(([k,v]) => setError(k, v));
+      const errInput = form.querySelector('.field.error input');
+      if(errInput) errInput.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    const origLabel = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Sending…';
+    form.setAttribute("aria-busy", "true");
+
+    const REMIND_ENDPOINT = "https://YOUR-FORM-ENDPOINT.example.com/remind-signup";
+    let success = false;
+    let errorMsg = null;
+
+    async function postTo(url, body){
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(body)
+      });
+      let json = {};
+      try { json = await res.json(); } catch(_) {}
+      return { res, json };
+    }
+
+    try {
+      // 1) Event signup (training-signup) if box is checked
+      if(signupForEvent){
+        const { res, json } = await postTo(ENDPOINT, data);
+        if(res.ok && (json.ok || json.success)){
+          success = true;
+        } else if(res.status === 429){
+          errorMsg = "Whoa, that's a lot of signups from this connection. Give it a few minutes and try again.";
+        } else if(res.status === 400 && json.error){
+          errorMsg = json.error;
+        } else {
+          errorMsg = "Something went sideways on our end. Try again in a moment, or email info@parents4ncpublicschools.org.";
+        }
+      }
+      // 2) Vote reminder (remind-signup) if box is checked — fires whether or not (1) ran
+      if(wantsRemind && !errorMsg){
+        const remindPayload = { ...data, events: undefined };
+        const { res, json } = await postTo(REMIND_ENDPOINT, remindPayload);
+        if(res.ok && (json.ok || json.success)){
+          success = true;
+        } else if(!signupForEvent){
+          // only treat as fatal if it's the only signup path
+          if(res.status === 429) errorMsg = "Whoa, that's a lot of signups from this connection. Give it a few minutes.";
+          else if(res.status === 400 && json.error) errorMsg = json.error;
+          else errorMsg = "Something went sideways on our end. Try again, or email info@parents4ncpublicschools.org.";
+        }
+      }
+
+      if(success && !errorMsg){
+        showSuccess(data, signupForEvent, wantsRemind);
+      } else if(errorMsg){
+        showError(errorMsg);
+      } else {
+        showError("Something went sideways. Try again in a moment.");
+      }
+    } catch(err){
+      showError("Couldn't reach the server. Check your connection and try again.");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = origLabel;
+      form.removeAttribute("aria-busy");
+    }
+  });
+})();
+</script>
+
+<script>
+// Render the next 3 upcoming events into #home-events-grid
+(function(){
+  const EVENTS = [
+    { id:'emergency-6-9',   type:'emergency-meeting',  title:'No on X onboarding on Public School Funding', date:'2026-06-09', time:'7:30pm CT', location:'Zoom' },
+    { id:'hm-6-3',          type:'house-meeting',      title:'House Meeting Training',     date:'2026-06-03', time:'5:30pm CT', location:'Zoom' },
+    { id:'amplifier-6-11',  type:'amplifier',          title:'Amplifier Training',         date:'2026-06-11', time:'6:30pm CT', location:'Zoom' },
+    { id:'ppc-stc-6-13',    type:'parent-power-camp',  title:'Parent Power Camp · [City 3] Co.', date:'2026-06-13', time:'9:00am–1:00pm CT', location:'[City 3] Co. (TBD)', externalUrl:'https://tinyurl.com/parentpowercampStC' },
+    { id:'ppc-kc-6-14',     type:'parent-power-camp',  title:'Parent Power Camp · [City 1]', date:'2026-06-14', time:'1:00–5:00pm CT', location:'[City 1] (TBD)', externalUrl:'https://tinyurl.com/parentpowercamp1' },
+    { id:'hm-6-16',         type:'house-meeting',      title:'House Meeting Training',     date:'2026-06-16', time:'6:00pm CT', location:'Zoom' },
+    { id:'amplifier-6-27',  type:'amplifier',          title:'Amplifier Training',         date:'2026-06-27', time:'1:00pm CT', location:'Zoom' },
+    { id:'hm-7-1',          type:'house-meeting',      title:'House Meeting Training',     date:'2026-07-01', time:'5:30pm CT', location:'Zoom' },
+    { id:'amplifier-7-6',   type:'amplifier',          title:'Amplifier Training',         date:'2026-07-06', time:'6:30pm CT', location:'Zoom' },
+    { id:'hm-7-16',         type:'house-meeting',      title:'House Meeting Training',     date:'2026-07-16', time:'6:30pm CT', location:'Zoom' },
+    { id:'amplifier-7-21',  type:'amplifier',          title:'Amplifier Training',         date:'2026-07-21', time:'6:30pm CT', location:'Zoom' },
+    { id:'kyn-7-25',        type:'know-your-neighbor', title:'Know Your Neighbor + GOTV',  date:'2026-07-25', time:'10:00am CT', location:'[City 1], NC' },
+    { id:'hm-7-29',         type:'house-meeting',      title:'House Meeting Training',     date:'2026-07-29', time:'5:30pm CT', location:'Zoom' },
+  ];
+  const TYPE_LABEL = {'emergency-meeting':'No on X onboarding','amplifier':'Amplifier','house-meeting':'House Meeting','parent-power-camp':'Parent Power Camp','know-your-neighbor':'Know Your Neighbor'};
+  const MONTH = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function parseDate(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d,12,0,0); }
+  const today = new Date(); today.setHours(0,0,0,0);
+  const upcoming = EVENTS.filter(e => parseDate(e.date) >= today).sort((a,b) => a.date.localeCompare(b.date)).slice(0,3);
+  const grid = document.getElementById('home-events-grid');
+  if (!grid) return;
+  grid.innerHTML = upcoming.map(e => {
+    const d = parseDate(e.date);
+    const href = e.externalUrl || `/trainings/?event=${e.id}`;
+    const target = e.externalUrl ? ' target="_blank" rel="noopener"' : '';
+    const cta = e.externalUrl ? 'RSVP →' : 'Sign up →';
+    return `<a class="event-mini" href="${href}"${target}>
+      <span class="ribbon ${e.type}">${TYPE_LABEL[e.type]}</span>
+      <div class="em-date">${DOW[d.getDay()]} ${MONTH[d.getMonth()]} ${d.getDate()}</div>
+      <div class="em-title">${e.title}</div>
+      <div class="em-meta">${e.time} · ${e.location}</div>
+      <span class="em-cta">${cta}</span>
+    </a>`;
+  }).join('');
+})();
+</script>
+
+</body>
+</html>

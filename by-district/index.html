@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What's at stake for your district · Parents for North Carolina Public Schools</title>
+<meta property="og:title" content="What's at stake for your district" />
+<meta property="og:description" content="North Carolina already gets a smaller share of school funding from the state than the national average. Amendment X would cut state revenue further. Find your district." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#E9E5CE; --paper-2:#D9D5C0; --ink:#1A2418;
+  --rose:#B25048; --sun:#C99633; --teal:#2F5E3D; --plum:#3E4F6E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.5}
+.wrap{max-width:880px;margin:0 auto;padding:24px 20px 60px}
+
+/* Top nav */
+.mini-nav{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-bottom:32px}
+.mini-nav .mark{width:34px;height:34px;border-radius:50%;background:var(--rose);position:relative;transform:rotate(-4deg);flex:0 0 34px}
+.mini-nav .mark::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--sun)}
+.mini-nav .mark::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--paper)}
+.mini-nav .name{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;line-height:1.1;color:var(--ink)}
+
+/* Hero */
+.hero{margin-bottom:40px}
+.eyebrow{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+.hero h1{
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;
+  text-transform:uppercase;letter-spacing:.005em;line-height:.92;
+  font-size:clamp(40px, 7vw, 64px);
+  margin-bottom:18px;
+}
+.hero h1 .a{color:var(--rose)}
+.hero .lede{font-size:18px;line-height:1.55;max-width:60ch;color:var(--ink)}
+
+/* Comparison block */
+.compare{
+  background:var(--paper-2);border:2px solid var(--ink);border-radius:14px;
+  padding:24px;margin-bottom:40px;
+}
+.compare h2{
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:22px;letter-spacing:.01em;margin-bottom:6px;
+}
+.compare .sub{font-size:14px;opacity:.7;margin-bottom:22px}
+.bar-row{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin-bottom:14px}
+.bar-row:last-of-type{margin-bottom:18px}
+.bar-row .bar-label{
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:14px;letter-spacing:.04em;
+}
+.bar-row .bar-label small{display:block;font-size:11px;font-weight:500;opacity:.65;letter-spacing:.06em;margin-top:2px}
+.stack{
+  display:flex;height:42px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;
+  font-family:"DM Sans",sans-serif;font-weight:700;font-size:12px;color:#fff;
+}
+.seg{display:flex;align-items:center;justify-content:center;padding:0 6px;white-space:nowrap}
+.seg.state{background:var(--rose)}
+.seg.local{background:var(--plum)}
+.seg.federal{background:var(--sun);color:var(--ink)}
+.seg.state.at-risk{background:repeating-linear-gradient(45deg,var(--rose),var(--rose) 8px,#902f27 8px,#902f27 16px)}
+.compare .caption{
+  font-size:15px;line-height:1.5;border-left:3px solid var(--rose);padding-left:14px;
+  background:rgba(178,80,72,0.06);padding:12px 14px;border-radius:6px;margin-top:16px;
+}
+.compare .caption strong{color:var(--rose)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+.legend .item{display:flex;align-items:center;gap:6px}
+.legend .dot{width:12px;height:12px;border-radius:3px;border:1px solid var(--ink)}
+.legend .dot.state{background:var(--rose)}
+.legend .dot.local{background:var(--plum)}
+.legend .dot.federal{background:var(--sun)}
+
+/* Search */
+.search-section{margin-bottom:30px}
+.search-section h2{
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:28px;letter-spacing:.005em;margin-bottom:12px;
+}
+.search-section .sub{font-size:15px;opacity:.75;margin-bottom:16px;line-height:1.5}
+.search-box{position:relative}
+.search-box input{
+  width:100%;padding:16px 18px;font-size:18px;
+  font-family:"DM Sans",sans-serif;font-weight:500;
+  background:#fff;color:var(--ink);
+  border:2px solid var(--ink);border-radius:10px;
+  outline:none;
+}
+.search-box input:focus{box-shadow:5px 5px 0 var(--sun)}
+
+/* Result card */
+.result{
+  margin-top:28px;display:none;
+  background:#fff;border:2px solid var(--ink);border-radius:14px;
+  padding:24px;
+}
+.result.show{display:block}
+.result h3{
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:26px;line-height:1.1;letter-spacing:.005em;margin-bottom:16px;
+}
+.result .total{
+  font-family:"Archivo Narrow",sans-serif;font-size:14px;text-transform:uppercase;
+  letter-spacing:.1em;font-weight:700;opacity:.85;margin-bottom:18px;
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+}
+.result .total b{
+  color:var(--ink);font-weight:800;font-size:30px;opacity:1;
+  text-transform:none;letter-spacing:-.01em;
+  font-family:"Archivo Narrow",sans-serif;
+}
+.result .total .ps-tag{
+  display:inline-block;padding:3px 8px;border-radius:4px;
+  background:var(--sun);color:var(--ink);
+  font-size:11px;font-weight:700;letter-spacing:.1em;
+}
+.result .breakdown{margin-top:18px;display:grid;gap:12px}
+.result .bd-row{
+  display:grid;grid-template-columns:120px 1fr auto;gap:14px;
+  align-items:center;padding:12px 14px;border-radius:8px;background:var(--paper);
+}
+.result .bd-row.state{background:rgba(178,80,72,0.12);border-left:4px solid var(--rose)}
+.result .bd-row .label{
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:14px;letter-spacing:.04em;
+}
+.result .bd-row .label .at-risk-tag{
+  display:block;font-family:"DM Sans",sans-serif;font-weight:600;font-size:10px;
+  letter-spacing:.12em;color:var(--rose);margin-top:2px;
+}
+.result .bd-row .amt{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:22px;text-align:right;line-height:1.1}
+.result .bd-row .amt .ps{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:.7;margin-left:2px;vertical-align:middle}
+.result .bd-row .amt small{display:block;font-size:11px;font-weight:600;opacity:.55;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.result .note{
+  margin-top:20px;padding:14px 16px;background:rgba(178,80,72,0.08);
+  border-radius:8px;font-size:14px;line-height:1.55;
+}
+.result .note strong{color:var(--rose)}
+.result .flyer-cta{
+  display:block;margin-top:18px;padding:18px 20px;
+  background:var(--sun);border:2px solid var(--ink);border-radius:12px;
+  color:var(--ink);text-decoration:none;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.result .flyer-cta:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--rose)}
+.result .flyer-cta.onepager{background:var(--plum);color:#fff;margin-top:10px}
+.result .flyer-cta.onepager:hover{box-shadow:5px 5px 0 var(--rose)}
+.result .flyer-cta-title{
+  display:block;font-family:"Archivo Narrow",sans-serif;font-weight:800;
+  text-transform:uppercase;letter-spacing:.02em;font-size:18px;line-height:1.15;
+}
+.result .flyer-cta-sub{
+  display:block;font-size:13px;line-height:1.45;margin-top:5px;opacity:.8;
+}
+.result-bar{
+  display:flex;height:38px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;
+  font-family:"DM Sans",sans-serif;font-weight:700;font-size:12px;color:#fff;margin-top:6px;
+}
+
+/* CTA bar */
+.cta-bar{
+  margin:40px 0 0;padding:24px;
+  background:var(--ink);color:var(--paper);border-radius:14px;
+}
+.cta-bar h3{
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:24px;letter-spacing:.01em;margin-bottom:12px;
+}
+.cta-bar p{font-size:15px;line-height:1.55;margin-bottom:18px;opacity:.92}
+.cta-bar .btns{display:flex;flex-wrap:wrap;gap:10px}
+.cta-bar a{
+  display:inline-block;padding:12px 18px;border-radius:8px;
+  background:var(--sun);color:var(--ink);
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;
+  letter-spacing:.04em;font-size:14px;text-decoration:none;
+  transition:transform .12s ease;
+}
+.cta-bar a:hover{transform:translate(-1px,-1px)}
+.cta-bar a.alt{background:transparent;color:var(--paper);border:1.5px solid var(--paper)}
+
+/* At-risk callout — the dramatic "could lose $X" headline */
+.at-risk-callout{
+  margin-bottom:20px;padding:18px 20px;
+  background:var(--rose);color:#fff;border:2px solid var(--ink);border-radius:12px;
+}
+.at-risk-callout .ar-label{
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:13px;letter-spacing:.12em;margin-bottom:12px;opacity:.95;
+}
+.at-risk-callout .ar-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.at-risk-callout .ar-cell{
+  background:rgba(255,255,255,0.12);padding:14px;border-radius:8px;
+}
+.at-risk-callout .ar-num{
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;font-size:30px;line-height:1.05;
+  letter-spacing:-.01em;margin-bottom:4px;
+}
+.at-risk-callout .ar-sub{
+  font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.92;
+}
+.at-risk-callout .ar-cite{
+  margin-top:12px;font-size:11.5px;opacity:.85;
+}
+.at-risk-callout .ar-cite a{color:#fff;text-decoration:underline}
+@media (max-width:520px){
+  .at-risk-callout .ar-grid{grid-template-columns:1fr}
+  .at-risk-callout .ar-num{font-size:26px}
+}
+
+/* Revenue side-by-side (district overall vs per student) */
+.revenue-side-by-side{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;
+}
+.revenue-side-by-side .rev-cell{
+  background:var(--paper);border:1.5px solid var(--ink);border-radius:8px;
+  padding:12px 14px;
+}
+.revenue-side-by-side .rev-label{
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:11.5px;letter-spacing:.08em;opacity:.7;margin-bottom:4px;
+}
+.revenue-side-by-side .rev-amt{
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;font-size:24px;line-height:1;
+  letter-spacing:-.01em;
+}
+@media (max-width:520px){.revenue-side-by-side{grid-template-columns:1fr}}
+
+/* Source */
+.source{margin-top:30px;font-size:12px;opacity:.65;line-height:1.6}
+
+/* Footer */
+footer.mini{
+  margin-top:50px;padding-top:24px;border-top:1px dashed rgba(42,42,58,.25);
+  font-size:11px;opacity:.7;text-align:center;letter-spacing:.06em;
+}
+
+@media (max-width:600px){
+  .bar-row{grid-template-columns:1fr;gap:6px}
+  .result .bd-row{grid-template-columns:1fr auto;gap:6px}
+  .result .bd-row .amt{text-align:left}
+}
+
+/* PFMPS logo override — swap CSS-drawn circle for the real PNG logo + enlarge sitewide */
+.mark, .logo .mark, .mini-nav .mark,
+header.brand .logo, .brand-mark {
+  background-image: url('/brand/logo-circle-256.png') !important;
+  background-color: transparent !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+  width: 160px !important;
+  height: 160px !important;
+  flex: 0 0 160px !important;
+}
+.mini-nav .mark { width: 130px !important; height: 130px !important; flex: 0 0 130px !important; }
+.mh-mark {
+  background-image: url('/brand/logo-circle-256.png') !important;
+  background-color: transparent !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+}
+.mark::before, .mark::after,
+.logo .mark::before, .logo .mark::after,
+.mini-nav .mark::before, .mini-nav .mark::after,
+.mh-mark::before, .mh-mark::after,
+header.brand .logo::before, header.brand .logo::after,
+header.brand .logo .ring, header.brand .logo .dot,
+.brand-mark::before, .brand-mark::after {
+  display: none !important;
+  background: transparent !important;
+}
+/* Hide brand-name text next to the logo sitewide */
+.logo .name, header.brand .brand-name, .mini-nav .name, nav.top .brand-name { display: none !important; }
+</style>
+<link rel="icon" href="/brand/logo-circle-96.png" type="image/png">
+</head>
+<body>
+<div class="wrap">
+
+  <a class="mini-nav" href="/">
+    <div class="mark" aria-hidden="true"></div>
+    <div class="name">Parents for North Carolina Public Schools</div>
+  </a>
+
+  <section class="hero">
+    <div class="eyebrow">Cuts by district</div>
+    <h1>What's at <span class="a">stake</span> for your district.</h1>
+    <p class="lede">North Carolina already gets a smaller share of school funding from the state than the national average. Amendment X would cut state revenue further. Find your district below to see how much of its funding is at risk.</p>
+  </section>
+
+  <section class="compare">
+    <h2>North Carolina vs. national average</h2>
+    <p class="sub">Where school funding comes from (FY25, share of total revenue).</p>
+
+    <div class="bar-row">
+      <div class="bar-label">National avg<small>Where US schools get funding</small></div>
+      <div class="stack" aria-label="National average: 47% state, 45% local, 8% federal">
+        <div class="seg state" style="width:47%">47% state</div>
+        <div class="seg local" style="width:45%">45% local</div>
+        <div class="seg federal" style="width:8%">8% fed</div>
+      </div>
+    </div>
+
+    <div class="bar-row">
+      <div class="bar-label">North Carolina<small>What NC schools rely on</small></div>
+      <div class="stack" aria-label="North Carolina: 33% state, 49% local, 18% federal">
+        <div class="seg state" style="width:33%">33% state</div>
+        <div class="seg local" style="width:49%">49% local</div>
+        <div class="seg federal" style="width:18%">18% fed</div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="item"><span class="dot state"></span> State (at risk under Amendment X)</div>
+      <div class="item"><span class="dot local"></span> Local</div>
+      <div class="item"><span class="dot federal"></span> Federal</div>
+    </div>
+
+    <p class="caption">North Carolina already gets <strong>14 percentage points less</strong> from the state than the national average. <strong>North Carolina ranks 49th out of 50</strong> in state funding for public education, and this year the legislature undercut the foundation formula by <strong>$190 million</strong>. We are starting from a bad place — not what kids and teachers deserve. Amendment X would cut state revenue further by repealing the income tax that funds it.</p>
+  </section>
+
+  <section class="search-section">
+    <h2>Find your district</h2>
+    <p class="sub">Start typing your school district to see its funding breakdown. State revenue is the portion most directly tied to North Carolina income tax — what Amendment X would cut.</p>
+    <div class="search-box">
+      <input type="text" id="district-input" list="district-list" placeholder="e.g. [City 1] Public Schools, [City 5] R-XII, Webster Groves…" autocomplete="off" />
+      <datalist id="district-list"></datalist>
+    </div>
+
+    <div class="result" id="result">
+      <h3 id="r-name"></h3>
+
+      <!-- AT-RISK CALLOUT: estimated cut from MBP analysis, side-by-side district + per-student -->
+      <div class="at-risk-callout" id="r-at-risk" style="display:none">
+        <div class="ar-label">Could be cut if Amendment X passes</div>
+        <div class="ar-grid">
+          <div class="ar-cell">
+            <div class="ar-num" id="r-cut-total">—</div>
+            <div class="ar-sub">District total · <span id="r-cut-pct"></span> of budget</div>
+          </div>
+          <div class="ar-cell">
+            <div class="ar-num" id="r-cut-pa">—</div>
+            <div class="ar-sub">Per student (avg daily attendance)</div>
+          </div>
+        </div>
+        <div class="ar-cite">Source: <a href="https://docs.google.com/spreadsheets/d/1nnjWMbCLlkzxeFgzgS42XuY9YJtwu7AlnWr4NC0XIyU/edit?gid=2032602862#gid=2032602862" target="_blank" rel="noopener">North Carolina Budget Project district analysis</a></div>
+      </div>
+
+      <!-- TOTAL REVENUE side-by-side: district overall vs per student -->
+      <div class="revenue-side-by-side" id="r-revenue-block">
+        <div class="rev-cell">
+          <div class="rev-label">Total revenue · District</div>
+          <div class="rev-amt" id="r-total-district">—</div>
+        </div>
+        <div class="rev-cell">
+          <div class="rev-label">Total revenue · Per student</div>
+          <div class="rev-amt"><span id="r-total"></span></div>
+        </div>
+      </div>
+
+      <div class="result-bar" id="r-bar"></div>
+      <div class="breakdown" id="r-breakdown">
+        <div class="bd-row state">
+          <div class="label">State <span class="at-risk-tag">At risk · Amendment X</span></div>
+          <div></div>
+          <div class="amt"><span id="r-state"></span><span class="ps">/student</span><small id="r-state-pct"></small></div>
+        </div>
+        <div class="bd-row local">
+          <div class="label">Local</div>
+          <div></div>
+          <div class="amt"><span id="r-local"></span><span class="ps">/student</span><small id="r-local-pct"></small></div>
+        </div>
+        <div class="bd-row federal">
+          <div class="label">Federal</div>
+          <div></div>
+          <div class="amt"><span id="r-federal"></span><span class="ps">/student</span><small id="r-federal-pct"></small></div>
+        </div>
+      </div>
+      <p class="note"><strong>What this means:</strong> <span id="r-meaning"></span></p>
+
+      <a class="flyer-cta" id="r-flyer-link" href="#" target="_blank" rel="noopener">
+        <span class="flyer-cta-title">Print a flyer for this district →</span>
+        <span class="flyer-cta-sub">Customized half-letter flyer with this district's data + QR code. Print two-up on letter paper.</span>
+      </a>
+      <a class="flyer-cta onepager" href="/assets/NOon5-1pager.pdf" target="_blank" rel="noopener">
+        <span class="flyer-cta-title">Print the NO on X one-pager →</span>
+        <span class="flyer-cta-sub">Full-page case against Amendment X. Hand it out at the playground, summer pickup, or anywhere parents gather.</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="cta-bar">
+    <h3>Defend your district's funding.</h3>
+    <p>The vote is Tuesday, [ELECTION DATE]. The single most important thing you can do is vote NO on Amendment X — and bring a friend.</p>
+    <div class="btns">
+      <a href="/remind-me/">Remind me to vote →</a>
+      <a class="alt" href="/amendmentX/">Make a commitment →</a>
+    </div>
+  </div>
+
+  <p class="source">Source: NCES Education Finance Peer Tool ([N] North Carolina school districts), FY25 baseline data. Per-student revenue figures show federal, state, and local funding sources. Amendment X would repeal North Carolina's state income tax — the primary funding source for state school revenue.</p>
+
+  <footer class="mini">
+    Paid for by Parents for North Carolina Public Schools, [TREASURER NAME]
+  </footer>
+</div>
+
+<script>
+(async function(){
+  const inp = document.getElementById('district-input');
+  const dlist = document.getElementById('district-list');
+  const result = document.getElementById('result');
+
+  let districts = [];
+  try {
+    const res = await fetch('/data/districts.json');
+    districts = await res.json();
+  } catch(e) {
+    inp.placeholder = 'Could not load district data — try refreshing.';
+    return;
+  }
+
+  // Build datalist for autocomplete
+  const byName = {};
+  districts.forEach(d => {
+    byName[d.name.toLowerCase()] = d;
+    const opt = document.createElement('option');
+    opt.value = d.name;
+    dlist.appendChild(opt);
+  });
+
+  function fmt$(n){
+    if(n == null || isNaN(n)) return '$0';
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+  function fmtPct(p){
+    if(p == null || isNaN(p)) return '0%';
+    return Math.round(p * 100) + '%';
+  }
+
+  function show(d){
+    document.getElementById('r-name').textContent = d.name;
+
+    // Detect whether we have NCES revenue data (NCES has per-student totals + share splits)
+    const hasNCES = d.total != null && d.pct_state != null;
+
+    if (hasNCES) {
+      document.getElementById('r-total').textContent = fmt$(d.total);
+      document.getElementById('r-state').textContent = fmt$(d.state);
+      document.getElementById('r-local').textContent = fmt$(d.local);
+      document.getElementById('r-federal').textContent = fmt$(d.federal);
+      document.getElementById('r-state-pct').textContent = fmtPct(d.pct_state) + ' of total';
+      document.getElementById('r-local-pct').textContent = fmtPct(d.pct_local) + ' of total';
+      document.getElementById('r-federal-pct').textContent = fmtPct(d.pct_federal) + ' of total';
+    }
+
+    // At-risk callout — MBP cut estimate (district total + per ADA)
+    const atRiskEl = document.getElementById('r-at-risk');
+    if (d.est_cut != null) {
+      document.getElementById('r-cut-total').textContent = fmt$(d.est_cut);
+      document.getElementById('r-cut-pa').textContent = fmt$(d.est_cut_per_ada);
+      document.getElementById('r-cut-pct').textContent = fmtPct(d.est_cut_pct);
+      atRiskEl.style.display = 'block';
+    } else {
+      atRiskEl.style.display = 'none';
+    }
+
+    // Show NCES-dependent revenue block, bar, and breakdown only when we have NCES data
+    document.getElementById('r-revenue-block').style.display = hasNCES ? '' : 'none';
+    document.getElementById('r-bar').style.display = hasNCES ? '' : 'none';
+    document.getElementById('r-breakdown').style.display = hasNCES ? '' : 'none';
+
+    if (hasNCES) {
+      // Total revenue side-by-side: district overall vs per student
+      if (d.total_district_budget != null) {
+        document.getElementById('r-total-district').textContent = fmt$(d.total_district_budget);
+      } else {
+        document.getElementById('r-total-district').textContent = '—';
+      }
+
+      // Stacked bar — minimum 4% width so tiny shares are still visible
+      const bar = document.getElementById('r-bar');
+      const sp = Math.max(d.pct_state * 100, 4);
+      const lp = Math.max(d.pct_local * 100, 4);
+      const fp = Math.max(d.pct_federal * 100, 4);
+      const sum = sp + lp + fp;
+      bar.innerHTML =
+        `<div class="seg state at-risk" style="width:${(sp/sum*100).toFixed(2)}%">${fmtPct(d.pct_state)} state</div>` +
+        `<div class="seg local" style="width:${(lp/sum*100).toFixed(2)}%">${fmtPct(d.pct_local)} local</div>` +
+        `<div class="seg federal" style="width:${(fp/sum*100).toFixed(2)}%">${fmtPct(d.pct_federal)} fed</div>`;
+    }
+
+    // Meaning text — three cases: full NCES+MBP, MBP-only (charters), NCES-only
+    let meaning;
+    if (d.est_cut != null && hasNCES) {
+      meaning = `Per the North Carolina Budget Project's analysis, <strong>${d.name}</strong> could lose about <strong>${fmt$(d.est_cut)}</strong> in funding (${fmtPct(d.est_cut_pct)} of its budget — roughly <strong>${fmt$(d.est_cut_per_ada)} per student</strong>) if Amendment X passes. State revenue funds ${fmtPct(d.pct_state)} of this district's budget, and the income tax that backs it is what Amendment X would repeal.`;
+    } else if (d.est_cut != null) {
+      meaning = `Per the North Carolina Budget Project's analysis, <strong>${d.name}</strong> could lose about <strong>${fmt$(d.est_cut)}</strong> in funding (${fmtPct(d.est_cut_pct)} of its budget — roughly <strong>${fmt$(d.est_cut_per_ada)} per student</strong>) if Amendment X passes. Amendment X repeals the state income tax that backs this funding.`;
+    } else {
+      meaning = `<strong>${fmt$(d.state)} per student</strong> comes from state revenue. That's ${fmtPct(d.pct_state)} of this district's total funding. Amendment X repeals the state income tax — the revenue source that funds this portion.`;
+    }
+    document.getElementById('r-meaning').innerHTML = meaning;
+
+    // Wire the "print this district's flyer" button
+    document.getElementById('r-flyer-link').href = '/flyer/?d=' + encodeURIComponent(d.name);
+
+    result.classList.add('show');
+  }
+
+  inp.addEventListener('input', function(){
+    const v = this.value.trim().toLowerCase();
+    if(v && byName[v]) show(byName[v]);
+  });
+  inp.addEventListener('change', function(){
+    const v = this.value.trim().toLowerCase();
+    if(byName[v]) show(byName[v]);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Upcoming Trainings · Parents for North Carolina Public Schools</title>
+<meta property="og:title" content="Upcoming Trainings · Parents for North Carolina Public Schools" />
+<meta property="og:description" content="Pick a training and sign up. We'll send the Zoom link or in-person details a day before." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#E9E5CE;
+  --paper-2:#D9D5C0;
+  --ink:#1A2418;
+  --rose:#B25048;
+  --sun:#C99633;
+  --teal:#2F5E3D;
+  --plum:#3E4F6E;
+  --tangerine:#B05A2C;
+  --sky:#335A78;
+  --muted:rgba(26,36,24,0.6);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(rgba(42,42,58,.05) 1px, transparent 1.4px),
+    radial-gradient(rgba(42,42,58,.035) 1px, transparent 1.2px);
+  background-size: 7px 7px, 13px 13px;
+  background-position: 0 0, 3px 3px;
+}
+img,svg{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 32px}
+@media (max-width:720px){.wrap{padding:0 20px}}
+
+/* NAV (matches homepage) */
+nav.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0 4px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+.logo .mark{width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:var(--rose);position:relative;display:grid;place-items:center;transform:rotate(-4deg)}
+.logo .mark::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--sun)}
+.logo .mark::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--paper)}
+.logo .name{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:20px;letter-spacing:.01em;text-transform:uppercase;line-height:1.02;color:var(--ink);max-width:14ch}
+.logo .name small{display:block;font-family:"DM Sans",sans-serif;font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:.55;margin-top:4px}
+nav.top .contact{font-size:14px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+nav.top .contact:hover{text-decoration:underline;text-underline-offset:3px}
+nav.top .contact .pip{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+
+/* HERO */
+.hero{padding:40px 0 28px}
+.hero .eyebrow{font-family:"DM Sans",sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:.7;display:inline-flex;align-items:center;gap:12px;margin-bottom:18px}
+.hero .eyebrow::before{content:"";width:28px;height:2px;background:var(--ink);opacity:.4}
+.hero h1{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(40px,7vw,72px);line-height:.95;margin:0 0 18px;letter-spacing:.005em}
+.hero h1 .accent{color:var(--rose)}
+.hero p.lede{font-size:19px;line-height:1.5;max-width:62ch;margin:0 0 10px}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(26,36,24,0.15);font-size:13px}
+.legend .item{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.legend .dot{width:14px;height:14px;border-radius:4px;display:inline-block}
+.dot.amplifier{background:var(--rose)}
+.dot.house-meeting{background:var(--sun)}
+.dot.know-your-neighbor{background:var(--teal)}
+.dot.emergency-meeting{background:var(--plum)}
+.dot.parent-power-camp{background:var(--tangerine)}
+
+/* CALENDAR */
+.calendar{padding:30px 0 60px}
+.month{margin:0 0 36px}
+.month-label{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);opacity:.7;margin:0 0 14px;padding-left:4px}
+
+.event-card{
+  display:grid;
+  grid-template-columns:96px 1fr auto;
+  gap:24px;
+  align-items:center;
+  background:var(--paper-2);
+  border:1.5px solid var(--ink);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:0 0 14px;
+  transition:transform 0.15s, box-shadow 0.15s;
+  position:relative;
+}
+.event-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+.event-card.past{opacity:.4;filter:grayscale(0.4)}
+.event-card.past .signup-btn{pointer-events:none;background:transparent;color:var(--muted);border-color:var(--muted)}
+.event-card.past .signup-btn::after{content:" (past)"}
+
+/* Collapsed "Past events" section at the end of the trainings list */
+.past-section{margin-top:40px;border-top:2px dashed rgba(42,42,58,.25);padding-top:20px}
+.past-summary{
+  cursor:pointer;list-style:none;
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  font-size:13px;color:var(--muted);padding:10px 0;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.past-summary::-webkit-details-marker{display:none}
+.past-summary::before{content:"▸";font-size:11px;transition:transform .15s ease}
+.past-section[open] .past-summary::before{transform:rotate(90deg)}
+.past-summary:hover{color:var(--ink)}
+.past-events{margin-top:14px;display:flex;flex-direction:column;gap:14px}
+
+.date-badge{
+  text-align:center;border-radius:10px;padding:10px 4px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:90px;
+  color:white;
+}
+.date-badge.amplifier{background:var(--rose)}
+.date-badge.house-meeting{background:var(--sun);color:var(--ink)}
+.date-badge.know-your-neighbor{background:var(--teal)}
+.date-badge.emergency-meeting{background:var(--plum)}
+.date-badge.parent-power-camp{background:var(--tangerine)}
+.date-badge .dow{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.date-badge .num{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:42px;line-height:1;margin:2px 0}
+.date-badge .mon{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+
+.event-info{min-width:0}
+.event-type{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.event-title{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:22px;line-height:1.1;margin:0 0 6px}
+.event-meta{font-size:14px;color:var(--ink);line-height:1.5}
+.event-meta .pip{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--ink);opacity:.4;margin:0 8px;vertical-align:middle}
+.event-desc{font-size:13.5px;color:var(--ink);opacity:.78;line-height:1.45;margin-top:8px;max-width:48ch}
+
+.signup-btn{
+  font-family:"DM Sans",sans-serif;font-weight:600;font-size:14px;
+  background:var(--ink);color:var(--paper);
+  border:1.5px solid var(--ink);
+  padding:10px 18px;border-radius:999px;
+  text-decoration:none;display:inline-block;white-space:nowrap;
+  transition:background 0.15s, color 0.15s;
+}
+.signup-btn:hover{background:var(--rose);border-color:var(--rose);color:white}
+
+@media (max-width:680px){
+  .event-card{grid-template-columns:72px 1fr;gap:14px;padding:14px 16px}
+  .date-badge{min-height:78px}
+  .date-badge .num{font-size:34px}
+  .signup-btn{grid-column:1/-1;text-align:center;margin-top:6px}
+}
+
+/* SIGNUP MODAL / PANEL */
+.modal-veil{
+  position:fixed;inset:0;background:rgba(26,36,24,0.55);
+  display:none;align-items:flex-start;justify-content:center;
+  padding:40px 20px;overflow-y:auto;z-index:100;
+}
+.modal-veil.show{display:flex}
+.modal{
+  background:var(--paper);
+  border:2px solid var(--ink);
+  border-radius:16px;
+  max-width:560px;width:100%;
+  padding:32px 28px;
+  position:relative;
+  margin:auto;
+}
+.modal .close{
+  position:absolute;top:12px;right:14px;
+  background:transparent;border:none;font-size:24px;line-height:1;cursor:pointer;
+  color:var(--ink);opacity:.5;
+}
+.modal .close:hover{opacity:1}
+.modal h2{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:28px;line-height:1.05;margin:0 0 6px;text-transform:uppercase}
+.modal .modal-sub{font-size:14px;color:var(--muted);margin:0 0 22px}
+
+.form-field{margin:0 0 14px}
+.form-field label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;letter-spacing:.03em}
+.form-field input{
+  width:100%;padding:10px 12px;border:1.5px solid var(--ink);border-radius:8px;
+  background:var(--paper);font:inherit;font-size:15px;color:var(--ink);
+}
+.form-field input:focus{outline:2px solid var(--rose);outline-offset:1px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.form-row{grid-template-columns:1fr}}
+
+.events-pick{margin:6px 0 18px;padding:14px;background:var(--paper-2);border-radius:10px}
+.events-pick .ep-label{font-size:13px;font-weight:600;margin-bottom:10px;letter-spacing:.03em}
+.events-pick label{
+  display:flex;align-items:flex-start;gap:10px;padding:8px 0;cursor:pointer;
+  border-bottom:1px solid rgba(26,36,24,0.08);
+  font-size:14px;line-height:1.4;
+}
+.events-pick label:last-child{border-bottom:none}
+.events-pick input[type=checkbox]{margin-top:3px;flex:0 0 auto;width:16px;height:16px;cursor:pointer}
+.events-pick .ev-name{font-weight:600}
+.events-pick .ev-when{display:block;color:var(--muted);font-size:13px;margin-top:1px}
+
+.submit-row{display:flex;align-items:center;gap:14px;margin-top:8px}
+.submit-btn{
+  font-family:"DM Sans",sans-serif;font-weight:600;font-size:15px;
+  background:var(--rose);color:white;border:none;
+  padding:13px 24px;border-radius:999px;cursor:pointer;
+  transition:background 0.15s;
+}
+.submit-btn:hover{background:#9c4239}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+.status-msg{font-size:13px;color:var(--ink)}
+.status-msg.err{color:var(--rose);font-weight:600}
+.status-msg.show{display:block}
+.honeypot{position:absolute;left:-9999px;opacity:0;pointer-events:none}
+
+.thanks{display:none}
+.thanks.show{display:block;text-align:center;padding:14px 0}
+.thanks h2{margin-bottom:14px}
+.thanks p{font-size:16px;line-height:1.5}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--paper);padding:48px 0 32px;margin-top:60px}
+footer .row{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}
+@media (max-width:780px){footer .row{grid-template-columns:1fr}}
+footer .big{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:clamp(28px,5vw,46px);line-height:1;text-transform:uppercase;letter-spacing:.005em}
+footer .big .b{color:var(--plum)}
+footer .big .r{color:var(--rose)}
+footer .contact-block{font-size:15px;line-height:1.6}
+footer .contact-block a{color:var(--sun);text-decoration:none}
+footer .legal{margin-top:32px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.12);font-size:12px;opacity:.7}
+
+/* PFMPS logo override — swap CSS-drawn circle for the real PNG logo + enlarge sitewide */
+.mark, .logo .mark, .mini-nav .mark,
+header.brand .logo, .brand-mark {
+  background-image: url('/brand/logo-circle-256.png') !important;
+  background-color: transparent !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+  width: 160px !important;
+  height: 160px !important;
+  flex: 0 0 160px !important;
+}
+.mini-nav .mark { width: 130px !important; height: 130px !important; flex: 0 0 130px !important; }
+.mh-mark {
+  background-image: url('/brand/logo-circle-256.png') !important;
+  background-color: transparent !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+}
+.mark::before, .mark::after,
+.logo .mark::before, .logo .mark::after,
+.mini-nav .mark::before, .mini-nav .mark::after,
+.mh-mark::before, .mh-mark::after,
+header.brand .logo::before, header.brand .logo::after,
+header.brand .logo .ring, header.brand .logo .dot,
+.brand-mark::before, .brand-mark::after {
+  display: none !important;
+  background: transparent !important;
+}
+/* Hide brand-name text next to the logo sitewide */
+.logo .name, header.brand .brand-name, .mini-nav .name, nav.top .brand-name { display: none !important; }
+</style>
+<link rel="icon" href="/brand/logo-circle-96.png" type="image/png">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a class="logo" href="/">
+      <div class="mark" aria-hidden="true"></div>
+      <div class="name">Parents for North Carolina Public Schools<small>more coming soon</small></div>
+    </a>
+    <a class="contact" href="mailto:info@parents4ncpublicschools.org"><span class="pip"></span>info@parents4ncpublicschools.org</a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Upcoming trainings</div>
+    <h1>Build the <span class="accent">skills.</span><br/>Build the <span class="accent">team.</span></h1>
+    <p class="lede">Pick any training below. We'll email you the Zoom link or in-person details a day before. New to us? Start with House Meeting Training — it's the backbone of how we organize.</p>
+    <div class="legend">
+      <div class="item"><span class="dot emergency-meeting"></span> No on X onboarding</div>
+      <div class="item"><span class="dot amplifier"></span> Amplifier Training</div>
+      <div class="item"><span class="dot house-meeting"></span> House Meeting Training</div>
+      <div class="item"><span class="dot parent-power-camp"></span> Parent Power Camp</div>
+      <div class="item"><span class="dot know-your-neighbor"></span> Know Your Neighbor</div>
+    </div>
+  </section>
+
+  <section class="calendar" id="calendar"></section>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-veil" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="close" id="close-modal" aria-label="Close">×</button>
+    <div id="form-view">
+      <h2 id="modal-title">Sign up</h2>
+      <p class="modal-sub">We'll send Zoom or in-person details a day before.</p>
+      <form id="signup-form" autocomplete="on">
+        <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
+        <div class="form-row">
+          <div class="form-field"><label for="f-first">First name</label><input id="f-first" name="first" type="text" autocomplete="given-name" required /></div>
+          <div class="form-field"><label for="f-last">Last name</label><input id="f-last" name="last" type="text" autocomplete="family-name" required /></div>
+        </div>
+        <div class="form-field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="form-row">
+          <div class="form-field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+          <div class="form-field"><label for="f-zip">ZIP code</label><input id="f-zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required /></div>
+        </div>
+        <div class="form-field"><label for="f-recruiter">Who recruited you? <span style="font-weight:400;opacity:.6">(optional)</span></label><input id="f-recruiter" name="recruited_by" type="text" placeholder="Leave blank if no one specifically" /></div>
+        <div class="events-pick" id="events-pick">
+          <div class="ep-label">Which trainings do you want to attend? (Pick as many as you'd like.)</div>
+          <div id="event-checkboxes"></div>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="submit-btn" id="submit-btn">Count me in →</button>
+          <div class="status-msg" id="status-msg"></div>
+        </div>
+      </form>
+    </div>
+    <div class="thanks" id="thanks-view">
+      <h2>You're signed up.</h2>
+      <p id="thanks-detail">We'll send you the Zoom link or address a day before. See you there.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="big">
+        Parents for <span class="b">North Carolina</span><br/>
+        <span class="r">Public Schools.</span>
+      </div>
+      <div class="contact-block">
+        Reach the team at<br/>
+        <a href="mailto:info@parents4ncpublicschools.org">info@parents4ncpublicschools.org</a>
+      </div>
+    </div>
+    <div class="legal">Paid for by Parents for North Carolina Public Schools, [TREASURER NAME]</div>
+  </div>
+</footer>
+
+<script>
+const WORKER = 'https://YOUR-FORM-ENDPOINT.example.com';
+
+// EVENTS REGISTRY — edit this to add/remove/update trainings.
+// type must be one of: amplifier, house-meeting, know-your-neighbor
+// PLACEHOLDER: replace the sample events below with your real schedule.
+// Each event needs: id (unique), type, title, date (YYYY-MM-DD), time, duration (mins), location.
+// Supported types: emergency-meeting, amplifier, parent-power-camp, house-meeting, know-your-neighbor.
+// Optional: externalUrl (for offsite RSVP), description (for parent-power-camp expanded blurb).
+const EVENTS = [
+  { id:'sample-onboarding-1', type:'emergency-meeting', title:'No on X onboarding',  date:'2026-07-15', time:'7:30pm ET', duration:60, location:'Zoom', eventLabel:'NEXT_ONBOARDING_EVENT_LABEL' },
+  { id:'sample-amp-1',        type:'amplifier',         title:'Amplifier Training',  date:'2026-07-20', time:'6:30pm ET', duration:90, location:'Zoom' },
+  { id:'sample-hm-1',         type:'house-meeting',     title:'House Meeting Training', date:'2026-07-22', time:'5:30pm ET', duration:75, location:'Zoom' },
+  { id:'sample-ppc-1',        type:'parent-power-camp', title:'Parent Power Camp — [City]', date:'2026-07-26', time:'9:00am–1:00pm ET', duration:240, location:'[City] (location TBD)',
+    externalUrl:'https://example.com/your-ppc-rsvp-form',
+    description:'A good fit if you want to organize with other parents on a key issue in your school or community.' },
+  { id:'sample-kyn-1',        type:'know-your-neighbor', title:'Know Your Neighbor', date:'2026-08-01', time:'10:00am ET', duration:120, location:'[City, State]' },
+];
+
+const TYPE_LABEL = {
+  'emergency-meeting':'No on X onboarding',
+  'amplifier':'Amplifier',
+  'house-meeting':'House Meeting',
+  'parent-power-camp':'Parent Power Camp',
+  'know-your-neighbor':'Know Your Neighbor',
+};
+// Default description shown for each type when an individual event has no `description`.
+const TYPE_DESCRIPTION = {
+  'emergency-meeting':"What's on the line on [ELECTION DATE], what it means for our schools, and how we can organize together to win.",
+  'amplifier':'How to be an amplifier: learn how to engage people in your life to get out to vote NO on [ELECTION DATE].',
+  'house-meeting':'How to organize a house meeting: an opportunity to invite your friends, family, and neighbors to participate in a discussion about what is on the line for public schools and how we win on [ELECTION DATE].',
+};
+const MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTH_LONG  = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW_SHORT   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+function parseDate(s){ // 'YYYY-MM-DD' → local Date at noon (avoid TZ shenanigans)
+  const [y,m,d] = s.split('-').map(Number);
+  return new Date(y, m-1, d, 12, 0, 0);
+}
+function isPast(s){
+  const d = parseDate(s);
+  const now = new Date();
+  return d.getTime() < now.setHours(0,0,0,0);
+}
+function eventLabel(e){
+  if (e.eventLabel) return e.eventLabel;
+  const d = parseDate(e.date);
+  return `${e.title} ${d.getMonth()+1}/${d.getDate()}`;
+}
+
+// Render calendar grouped by month — UPCOMING first, then a collapsed "Past events" section.
+function renderCalendar(){
+  const root = document.getElementById('calendar');
+  const upcoming = [...EVENTS].filter(e => !isPast(e.date)).sort((a,b)=>a.date.localeCompare(b.date));
+  const past = [...EVENTS].filter(e =>  isPast(e.date)).sort((a,b)=>b.date.localeCompare(a.date));
+
+  function renderCard(e){
+    const d = parseDate(e.date);
+    const pastCls = isPast(e.date) ? ' past' : '';
+    const desc = e.description || TYPE_DESCRIPTION[e.type];
+    const descHtml = desc ? `<div class="event-desc">${desc}</div>` : '';
+    const btnHtml = e.externalUrl
+      ? `<a class="signup-btn" href="${e.externalUrl}" target="_blank" rel="noopener">RSVP →</a>`
+      : `<a class="signup-btn" href="#" data-event="${e.id}">Sign up →</a>`;
+    return `
+    <div class="event-card${pastCls}">
+      <div class="date-badge ${e.type}">
+        <div class="dow">${DOW_SHORT[d.getDay()]}</div>
+        <div class="num">${d.getDate()}</div>
+        <div class="mon">${MONTH_SHORT[d.getMonth()]}</div>
+      </div>
+      <div class="event-info">
+        <div class="event-type">${TYPE_LABEL[e.type]}</div>
+        <h4 class="event-title">${e.title}</h4>
+        <div class="event-meta">${e.time}<span class="pip"></span>${e.duration} min<span class="pip"></span>${e.location}</div>
+        ${descHtml}
+      </div>
+      ${btnHtml}
+    </div>`;
+  }
+
+  // Group upcoming by month
+  const byMonth = {};
+  for (const e of upcoming) {
+    const ym = e.date.slice(0,7);
+    if (!byMonth[ym]) byMonth[ym] = [];
+    byMonth[ym].push(e);
+  }
+  const months = Object.keys(byMonth).sort();
+  let html = '';
+  for (const ym of months) {
+    const [y,m] = ym.split('-').map(Number);
+    html += `<div class="month"><h3 class="month-label">${MONTH_LONG[m-1]} ${y}</h3>`;
+    for (const e of byMonth[ym]) html += renderCard(e);
+    html += '</div>';
+  }
+  if (past.length) {
+    html += `<details class="past-section"><summary class="past-summary">Past events (${past.length}) — click to show</summary><div class="past-events">`;
+    for (const e of past) html += renderCard(e);
+    html += `</div></details>`;
+  }
+  root.innerHTML = html;
+  // Wire up sign-up buttons — only the internal ones (data-event).
+  // External RSVPs (Parent Power Camp → Google Form) keep their normal href/target.
+  root.querySelectorAll('a.signup-btn[data-event]').forEach(a => {
+    a.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      if (a.closest('.event-card').classList.contains('past')) return;
+      openModal(a.dataset.event);
+    });
+  });
+}
+
+// Modal management
+function openModal(preselectId){
+  // Build the event checkboxes (exclude events that RSVP externally)
+  const box = document.getElementById('event-checkboxes');
+  const sorted = [...EVENTS].filter(e => !isPast(e.date) && !e.externalUrl).sort((a,b)=>a.date.localeCompare(b.date));
+  box.innerHTML = sorted.map(e => {
+    const d = parseDate(e.date);
+    const checked = e.id === preselectId ? 'checked' : '';
+    const when = `${DOW_SHORT[d.getDay()]} ${MONTH_SHORT[d.getMonth()]} ${d.getDate()} · ${e.time} · ${e.location}`;
+    return `<label><input type="checkbox" name="event" value="${e.id}" ${checked} /><span><span class="ev-name">${e.title}</span><span class="ev-when">${when}</span></span></label>`;
+  }).join('');
+  // Set modal title
+  const preselect = EVENTS.find(e => e.id === preselectId);
+  document.getElementById('modal-title').textContent = preselect ? `Sign up: ${preselect.title}` : 'Sign up for trainings';
+  // Reset views
+  document.getElementById('form-view').style.display = 'block';
+  document.getElementById('thanks-view').classList.remove('show');
+  document.getElementById('status-msg').textContent = '';
+  document.getElementById('status-msg').className = 'status-msg';
+  // Show
+  document.getElementById('modal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+document.getElementById('close-modal').addEventListener('click', closeModal);
+document.getElementById('modal').addEventListener('click', (ev) => {
+  if (ev.target.id === 'modal') closeModal();
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape') closeModal();
+});
+
+// Form submission
+document.getElementById('signup-form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const form = ev.target;
+  const status = document.getElementById('status-msg');
+  const btn = document.getElementById('submit-btn');
+  const fd = new FormData(form);
+  const selectedIds = fd.getAll('event');
+  if (selectedIds.length === 0) {
+    status.textContent = 'Pick at least one training.';
+    status.className = 'status-msg show err';
+    return;
+  }
+  const selectedEvents = selectedIds.map(id => EVENTS.find(e => e.id === id)).filter(Boolean);
+  const eventLabels = selectedEvents.map(eventLabel);
+
+  btn.disabled = true;
+  btn.textContent = 'Signing you up…';
+
+  const urlParams = new URLSearchParams(location.search);
+  const src = urlParams.get('src') || '';
+
+  const payload = {
+    website: fd.get('website'),
+    first: fd.get('first'),
+    last: fd.get('last'),
+    email: fd.get('email'),
+    phone: fd.get('phone'),
+    zip: fd.get('zip'),
+    events: eventLabels,
+    recruited_by: fd.get('recruited_by') || '',
+    source: src ? `training signup · ${src}` : 'training signup',
+  };
+
+  try {
+    const res = await fetch(`${WORKER}/training-signup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      status.textContent = data.error || 'Something went wrong. Please try again.';
+      status.className = 'status-msg show err';
+      btn.disabled = false;
+      btn.textContent = 'Count me in →';
+      return;
+    }
+    document.getElementById('form-view').style.display = 'none';
+    const tv = document.getElementById('thanks-view');
+    const count = eventLabels.length;
+    document.getElementById('thanks-detail').textContent = count === 1
+      ? `You're signed up for ${eventLabels[0]}. We'll send the Zoom link or address a day before.`
+      : `You're signed up for all ${count} trainings: ${eventLabels.join(', ')}. We'll send details a day before each one.`;
+    tv.classList.add('show');
+  } catch (err) {
+    status.textContent = 'Network error. Please try again.';
+    status.className = 'status-msg show err';
+    btn.disabled = false;
+    btn.textContent = 'Count me in →';
+  }
+});
+
+// On load: render calendar + handle ?event= deep link
+renderCalendar();
+const params = new URLSearchParams(location.search);
+const deepEvent = params.get('event');
+if (deepEvent && EVENTS.find(e => e.id === deepEvent && !isPast(e.date))) {
+  setTimeout(() => openModal(deepEvent), 100);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brand kit · Parents for Missouri Public Schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#E9E5CE; --paper-2:#D9D5C0; --ink:#1A2418;
+  --rose:#B25048; --sun:#C99633; --teal:#2F5E3D;
+  --plum:#3E4F6E; --tangerine:#B05A2C; --sky:#335A78;
+  --muted:rgba(26,36,24,0.6);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-size:17px;line-height:1.6}
+body{background-image:radial-gradient(rgba(42,42,58,.05) 1px,transparent 1.4px),radial-gradient(rgba(42,42,58,.035) 1px,transparent 1.2px);background-size:7px 7px,13px 13px;background-position:0 0,3px 3px}
+a{color:var(--rose)}
+.wrap{max-width:880px;margin:0 auto;padding:40px 28px 80px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);font-weight:700;margin-bottom:14px;display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";display:inline-block;width:24px;height:2px;background:var(--rose)}
+.hero{position:relative;margin:0 0 50px}
+.hero-stack{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:clamp(40px,7vw,72px);line-height:.92;letter-spacing:.005em;text-transform:uppercase;margin:0 0 22px}
+.hero-stack .ln{display:block}
+.hero-stack .swatch{display:inline-block;padding:0 14px 4px;border-radius:6px;line-height:1}
+.hero-stack .sw-sun{background:var(--sun);color:var(--ink);transform:rotate(-1.5deg)}
+.hero-stack .sw-plum{background:var(--plum);color:var(--paper)}
+.hero-stack .sw-rose{background:var(--rose);color:var(--paper);transform:rotate(1deg)}
+.lede{font-size:18px;line-height:1.55;max-width:62ch;margin:0 0 12px;color:var(--ink)}
+.hero-deco{position:absolute;top:-10px;right:-20px;width:140px;height:140px;opacity:.85;pointer-events:none;z-index:-1}
+.hero-deco-2{position:absolute;bottom:-30px;left:-30px;width:90px;height:90px;opacity:.85;pointer-events:none;z-index:-1}
+
+h2{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:clamp(24px,4vw,34px);text-transform:uppercase;letter-spacing:.005em;margin:48px 0 14px;display:flex;align-items:center;gap:14px;color:var(--ink)}
+h2 .pill{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#fff;font-family:"Archivo Narrow",sans-serif;font-weight:800;font-size:18px;flex:0 0 38px;line-height:1}
+h2 .pill.p-1{background:var(--rose)}
+h2 .pill.p-2{background:var(--sun);color:var(--ink)}
+h2 .pill.p-3{background:var(--teal)}
+h2 .pill.p-4{background:var(--plum)}
+h2 .pill.p-5{background:var(--tangerine)}
+h2 .pill.p-6{background:var(--sky)}
+h2 .pill.p-7{background:var(--rose)}
+h3{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.04em;margin:24px 0 10px;color:var(--ink)}
+section{margin-bottom:36px}
+.card{background:var(--paper-2);border:1.5px solid var(--ink);border-radius:14px;padding:24px 26px;margin-bottom:18px}
+
+/* Logo display */
+.logo-row{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.logo-display{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;padding:24px;display:grid;place-items:center;min-width:180px;min-height:180px}
+.logo-display img{width:120px;height:120px;display:block}
+.dl{display:inline-block;background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;margin-right:8px;margin-top:6px}
+.dl:hover{background:var(--rose)}
+
+/* Color swatches */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.swatch{border-radius:10px;border:1.5px solid var(--ink);overflow:hidden}
+.swatch .chip{height:80px}
+.swatch .meta{background:#fff;padding:10px 12px;font-size:13px;line-height:1.4}
+.swatch .name{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.08em;color:var(--ink)}
+.swatch .hex{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+
+/* Type samples */
+.type-sample{padding:18px 22px;background:#fff;border:1.5px solid var(--ink);border-radius:10px;margin-bottom:10px}
+.type-sample .label{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+.type-headline{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;font-size:36px;line-height:1;letter-spacing:.005em}
+.type-body{font-family:"DM Sans",sans-serif;font-weight:400;font-size:16px;line-height:1.55}
+.type-mono{font-family:"JetBrains Mono",monospace;font-size:14px}
+
+/* Voice rules */
+.do-dont{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:680px){.do-dont{grid-template-columns:1fr}}
+.do, .dont{background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:16px 18px}
+.do{border-left:5px solid var(--teal)}
+.dont{border-left:5px solid var(--rose)}
+.do .h, .dont .h{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.do .h{color:var(--teal)}
+.dont .h{color:var(--rose)}
+.do ul, .dont ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55}
+
+/* Email template preview */
+.email-prev{background:#fff;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.email-prev .hdr{background:var(--sun);color:var(--ink);padding:18px 22px;display:flex;align-items:center;gap:14px}
+.email-prev .hdr .mark{width:40px;height:40px;background:var(--rose);border-radius:50%;position:relative;flex:0 0 40px;transform:rotate(-4deg)}
+.email-prev .hdr .mark::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--paper)}
+.email-prev .hdr .mark::after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--teal)}
+.email-prev .hdr .name{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.04em;line-height:1.1;color:var(--ink)}
+.email-prev .hdr .name small{display:block;font-family:"DM Sans",sans-serif;font-weight:500;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-top:3px;color:var(--ink)}
+.email-prev .body{padding:24px 28px;font-size:15px;line-height:1.6}
+.email-prev .body h2{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;font-size:24px;margin:0 0 12px;letter-spacing:.005em;display:block}
+.email-prev .body h2::before{content:none}
+.email-prev .btn{display:inline-block;background:var(--rose);color:#fff;padding:11px 22px;border-radius:8px;font-weight:600;text-decoration:none;margin:12px 0 6px}
+.email-prev .ft{padding:14px 28px 20px;font-size:11px;color:var(--muted);line-height:1.5;border-top:1px solid rgba(0,0,0,0.08)}
+
+code{font-family:"JetBrains Mono",monospace;font-size:13.5px;background:var(--paper-2);padding:2px 7px;border-radius:4px;border:1px solid rgba(26,36,24,0.15)}
+
+/* PFMPS logo override — swap CSS-drawn circle for the real PNG logo + enlarge sitewide */
+.mark, .logo .mark, .mini-nav .mark,
+header.brand .logo, .brand-mark {
+  background-image: url('/brand/logo-circle-256.png') !important;
+  background-color: transparent !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+  width: 160px !important;
+  height: 160px !important;
+  flex: 0 0 160px !important;
+}
+.mini-nav .mark { width: 130px !important; height: 130px !important; flex: 0 0 130px !important; }
+.mh-mark {
+  background-image: url('/brand/logo-circle-256.png') !important;
+  background-color: transparent !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+}
+.mark::before, .mark::after,
+.logo .mark::before, .logo .mark::after,
+.mini-nav .mark::before, .mini-nav .mark::after,
+.mh-mark::before, .mh-mark::after,
+header.brand .logo::before, header.brand .logo::after,
+header.brand .logo .ring, header.brand .logo .dot,
+.brand-mark::before, .brand-mark::after {
+  display: none !important;
+  background: transparent !important;
+}
+/* Hide brand-name text next to the logo sitewide */
+.logo .name, header.brand .brand-name, .mini-nav .name, nav.top .brand-name { display: none !important; }
+</style>
+<link rel="icon" href="/brand/logo-circle-96.png" type="image/png">
+</head>
+<body>
+<div class="wrap">
+
+  <a href="/" style="display:inline-block;font-family:'Archivo Narrow',sans-serif;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#1A2418;opacity:.65;text-decoration:none;margin:24px 0 12px">← Parents for Missouri Public Schools</a>
+
+  <div class="hero">
+    <svg class="hero-deco" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#2F5E3D" stroke-width="4" stroke-dasharray="3 9"/>
+      <circle cx="100" cy="100" r="50" fill="#C99633" opacity=".75"/>
+    </svg>
+    <svg class="hero-deco-2" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="20" cy="50" r="14" fill="#B25048"/>
+      <circle cx="50" cy="50" r="14" fill="#3E4F6E"/>
+      <circle cx="80" cy="50" r="14" fill="#B05A2C"/>
+    </svg>
+    <div class="eyebrow">A kit for Jamie + Courtney</div>
+    <h1 class="hero-stack">
+      <span class="ln"><span class="swatch sw-sun">Bright</span></span>
+      <span class="ln"><span class="swatch sw-plum">Brave</span></span>
+      <span class="ln"><span class="swatch sw-rose">Parent-y.</span></span>
+    </h1>
+    <p class="lede">A brand kit for the Parents for Missouri Public Schools newsletter. Grab the logo, colors, fonts, voice rules, and a sample email layout. Have fun with it. This is a kid-and-parent campaign, not a corporate brochure.</p>
+  </div>
+
+  <section>
+    <h2><span class="pill p-1">1</span>Logo</h2>
+    <div class="card">
+      <div class="logo-row">
+        <div class="logo-display"><img src="logo.svg" alt="Parents for Missouri Public Schools logo" /></div>
+        <div>
+          <p style="margin-top:0">The mark is three concentric circles: outer rose, middle sun-gold, inner paper-cream, tilted -4°. Use it on the cream paper background or on the dark ink background. Don't recolor it.</p>
+          <a class="dl" href="logo.svg" download>Download SVG</a>
+          <a class="dl" href="logo-square-1024.svg" download>Download 1024×1024 SVG (for Buttondown icon)</a>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--muted)">For Buttondown's Icon field (Settings → General), upload <code>logo-square-1024.svg</code>. Buttondown will downscale to ~64px in email headers — see the note in the email template section below for the workaround.</p>
+  </section>
+
+  <section>
+    <h2><span class="pill p-2">2</span>Colors</h2>
+    <div class="card">
+      <h3>Core palette</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:#E9E5CE"></div><div class="meta"><div class="name">Paper</div><div class="hex">#E9E5CE</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#1A2418"></div><div class="meta"><div class="name">Ink</div><div class="hex">#1A2418</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#B25048"></div><div class="meta"><div class="name">Rose</div><div class="hex">#B25048</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#C99633"></div><div class="meta"><div class="name">Sun</div><div class="hex">#C99633</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#2F5E3D"></div><div class="meta"><div class="name">Teal</div><div class="hex">#2F5E3D</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#3E4F6E"></div><div class="meta"><div class="name">Plum</div><div class="hex">#3E4F6E</div></div></div>
+      </div>
+      <h3 style="margin-top:24px">Accent palette (use sparingly)</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:#B05A2C"></div><div class="meta"><div class="name">Tangerine</div><div class="hex">#B05A2C</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#335A78"></div><div class="meta"><div class="name">Sky</div><div class="hex">#335A78</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#D9D5C0"></div><div class="meta"><div class="name">Paper-2</div><div class="hex">#D9D5C0</div></div></div>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--muted)">In Buttondown's theme settings: background = Paper (#E9E5CE), text = Ink (#1A2418), accent/link = Rose (#B25048), button = Rose with white text.</p>
+  </section>
+
+  <section>
+    <h2><span class="pill p-3">3</span>Typography</h2>
+    <div class="type-sample">
+      <div class="label">Headlines · Archivo Narrow Bold · UPPERCASE · letter-spacing .005em</div>
+      <div class="type-headline">Our kids. Our schools.</div>
+    </div>
+    <div class="type-sample">
+      <div class="label">Body · DM Sans Regular · 16–18px · line-height 1.55</div>
+      <div class="type-body">When public school parents across Missouri come together, we can ensure strong public schools for our kids.</div>
+    </div>
+    <div class="type-sample">
+      <div class="label">Mono · JetBrains Mono (for stats, dates, code) · 13–14px</div>
+      <div class="type-mono">94 attended · 57% turnout · Aug 4, 2026</div>
+    </div>
+    <p style="font-size:14px;color:var(--muted)">Both fonts are free Google Fonts. Buttondown's editor doesn't always expose custom fonts in email — that's OK, the system fallback (sans-serif) reads fine. The brand identity comes from <b>color + uppercase headlines + the logo</b>, not exotic fonts.</p>
+  </section>
+
+  <section>
+    <h2><span class="pill p-4">4</span>Voice &amp; tone</h2>
+    <div class="do-dont">
+      <div class="do">
+        <div class="h">Do</div>
+        <ul>
+          <li>Short, direct sentences. Lead with the point.</li>
+          <li>Plain language. Talk like a parent, not a policy wonk.</li>
+          <li>Concrete numbers when you have them. "Schools could lose $1.4 billion" beats "schools could lose a lot."</li>
+          <li>Name the action. "Vote no on Aug 4." "Sign up here." "Forward to one parent."</li>
+          <li>Acknowledge the reader's time. Keep emails scannable.</li>
+        </ul>
+      </div>
+      <div class="dont">
+        <div class="h">Don't</div>
+        <ul>
+          <li>No em-dashes. Use parentheses or commas.</li>
+          <li>No rule-of-three flourishes. ("Bigger, bolder, better.")</li>
+          <li>No corporate phrases like "earns its place" or "load-bearing."</li>
+          <li>No clickbait subject lines.</li>
+          <li>No emojis unless the reader uses them first.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="pill p-5">5</span>Newsletter template</h2>
+    <p>A blueprint Buttondown can use for every send. Drop your content into the body section; keep the header + footer consistent.</p>
+    <div class="email-prev">
+      <div class="hdr">
+        <div class="mark"></div>
+        <div class="name">Parents for Missouri Public Schools<small>more coming soon</small></div>
+      </div>
+      <div class="body">
+        <h2>Subject line as the headline.</h2>
+        <p>Lead with the most important thing. One short paragraph, plain language.</p>
+        <p>Second paragraph: the story or context. Use bold sparingly for the words that matter.</p>
+        <a class="btn" href="#">Take the action →</a>
+        <p style="margin-top:18px;font-size:14px;color:var(--muted)">P.S. one line of context, an invitation, or a quote from a parent.</p>
+      </div>
+      <div class="ft">
+        Paid for by Parents for Missouri Public Schools, Ellen Glover, Treasurer<br/>
+        <a href="https://parents4mopublicschools.org" style="color:var(--muted)">parents4mopublicschools.org</a> · <a href="#" style="color:var(--muted)">Unsubscribe</a>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin-top:14px"><b>Logo size workaround in Buttondown:</b> their Icon field caps display at ~64px in emails. To show the logo at a readable size, paste this markdown at the top of every email body: <code>![Parents for MO Public Schools](https://parents4mopublicschools.org/brand/logo-square-1024.svg)</code></p>
+  </section>
+
+  <section>
+    <h2><span class="pill p-6">6</span>Required disclaimer</h2>
+    <div class="card">
+      <p style="font-size:15px;margin:0"><b>This text must appear in the footer of every newsletter</b> (election law):</p>
+      <p style="font-family:'JetBrains Mono',monospace;font-size:14px;background:#fff;padding:12px 14px;border:1px solid var(--ink);border-radius:6px;margin-top:10px">Paid for by Parents for Missouri Public Schools, Ellen Glover, Treasurer</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="pill p-7">7</span>Key links to use in content</h2>
+    <div class="card">
+      <ul style="margin:0;padding-left:20px;line-height:2">
+        <li>Homepage: <code>https://parents4mopublicschools.org</code></li>
+        <li>Commitment form: <code>https://parents4mopublicschools.org/amendment5/</code></li>
+        <li>Vote reminder: <code>https://parents4mopublicschools.org/remind-me/</code></li>
+        <li>Trainings calendar: <code>https://parents4mopublicschools.org/trainings/</code></li>
+        <li>Toolkit (district loss spreadsheets, etc.): <code>https://parents4mopublicschools.org/#toolkit</code></li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

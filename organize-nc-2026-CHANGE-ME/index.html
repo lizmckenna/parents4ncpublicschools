@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Organizing toolkit · Internal · Parents for North Carolina Public Schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#E9E5CE; --paper-2:#D9D5C0; --ink:#1A2418;
+  --rose:#B25048; --sun:#C99633; --teal:#2F5E3D; --plum:#3E4F6E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:24px 20px 60px}
+
+/* Brand */
+header.brand{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+header.brand .logo{width:46px;height:46px;border-radius:50%;background:var(--rose);position:relative;flex:0 0 46px;transform:rotate(-4deg)}
+header.brand .logo::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--sun)}
+header.brand .logo::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--paper)}
+.brand-name{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:15px;line-height:1.15;text-transform:uppercase;letter-spacing:.04em}
+
+/* Internal banner */
+.internal-banner{
+  background:var(--ink);color:var(--paper);
+  border:2px solid var(--ink);border-radius:10px;
+  padding:14px 18px;margin-bottom:28px;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.internal-banner .lock{
+  flex:0 0 auto;font-family:"Archivo Narrow",sans-serif;font-weight:800;
+  background:var(--rose);color:#fff;padding:4px 9px;border-radius:4px;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+}
+.internal-banner .msg{font-size:13.5px;line-height:1.5}
+.internal-banner .msg strong{color:var(--sun)}
+
+/* Hero */
+.eyebrow{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+h1{
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;
+  text-transform:uppercase;letter-spacing:.005em;line-height:.92;
+  font-size:clamp(40px, 6.8vw, 60px);
+  margin-bottom:16px;
+}
+.lede{font-size:17px;line-height:1.55;max-width:60ch;margin-bottom:36px;color:var(--ink)}
+
+/* Toolkit grid */
+.tk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.tk-card{
+  display:block;padding:24px;border-radius:14px;
+  background:#fff;border:2px solid var(--ink);
+  color:var(--ink);text-decoration:none;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.tk-card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.tk-card.c-sun{background:var(--sun)}
+.tk-card.c-rose{background:var(--rose);color:var(--paper)}
+.tk-card.c-rose .tk-num{color:var(--paper)}
+.tk-card.c-plum{background:var(--plum);color:var(--paper)}
+.tk-card.c-plum .tk-num{color:var(--paper)}
+.tk-card.c-teal{background:var(--teal);color:var(--paper)}
+.tk-card.c-teal .tk-num{color:var(--paper)}
+.tk-card.c-tangerine{background:#B05A2C;color:var(--paper)}
+.tk-card.c-tangerine .tk-num{color:var(--paper)}
+.tk-num{
+  font-family:"DM Sans",sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:.7;margin-bottom:8px;
+}
+.tk-card h3{
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;
+  text-transform:uppercase;letter-spacing:.01em;font-size:22px;line-height:1.1;
+  margin-bottom:10px;
+}
+.tk-card p{font-size:14.5px;line-height:1.5;opacity:.88}
+.tk-card .tk-cta{
+  display:inline-block;margin-top:14px;
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;
+  text-transform:uppercase;letter-spacing:.04em;font-size:13px;
+}
+
+/* Embedded organizing model — smaller, set apart from the cards above */
+.org-model-section{margin-top:48px;padding-top:36px;border-top:1px dashed rgba(42,42,58,.3)}
+.om-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.om-tag{font-family:"DM Sans",sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);opacity:.85;margin-bottom:4px}
+.om-title{font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:1;font-size:clamp(22px,3.4vw,30px)}
+.om-link{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:13px;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--sun);padding-bottom:2px}
+.om-link:hover{color:var(--rose)}
+/* Iframe is rendered at larger virtual width/height then scaled down with transform.
+   Container height matches the scaled visible result so there's no whitespace gap. */
+.om-frame{
+  border:2px solid var(--ink);border-radius:14px;overflow:hidden;
+  background:var(--paper);
+  height:720px; /* visible scaled height */
+}
+.om-frame iframe{
+  width:166.667%;height:1200px;border:0;display:block;
+  background:var(--paper);
+  transform:scale(0.6);transform-origin:top left;
+}
+@media (max-width:720px){
+  .om-frame{height:1100px}
+  .om-frame iframe{width:222%;height:2444px;transform:scale(0.45);transform-origin:top left}
+}
+
+/* Footer */
+footer.internal-foot{
+  margin-top:50px;padding-top:24px;border-top:1px dashed rgba(42,42,58,.25);
+  font-size:11px;line-height:1.6;opacity:.7;text-align:center;letter-spacing:.04em;
+}
+footer.internal-foot .legal{margin-top:6px;font-size:10px;letter-spacing:.08em}
+
+/* PFMPS logo override — swap CSS-drawn circle for the real PNG logo + enlarge sitewide */
+.mark, .logo .mark, .mini-nav .mark,
+header.brand .logo, .brand-mark {
+  background-image: url('/brand/logo-circle-256.png') !important;
+  background-color: transparent !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+  width: 160px !important;
+  height: 160px !important;
+  flex: 0 0 160px !important;
+}
+.mini-nav .mark { width: 130px !important; height: 130px !important; flex: 0 0 130px !important; }
+.mh-mark {
+  background-image: url('/brand/logo-circle-256.png') !important;
+  background-color: transparent !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+}
+.mark::before, .mark::after,
+.logo .mark::before, .logo .mark::after,
+.mini-nav .mark::before, .mini-nav .mark::after,
+.mh-mark::before, .mh-mark::after,
+header.brand .logo::before, header.brand .logo::after,
+header.brand .logo .ring, header.brand .logo .dot,
+.brand-mark::before, .brand-mark::after {
+  display: none !important;
+  background: transparent !important;
+}
+/* Hide brand-name text next to the logo sitewide */
+.logo .name, header.brand .brand-name, .mini-nav .name, nav.top .brand-name { display: none !important; }
+
+/* Local override: keep this page's header tidy (small logo + visible brand text) */
+header.brand .logo,
+header.brand .logo.mark,
+.wrap > header.brand .logo {
+  width: 64px !important;
+  height: 64px !important;
+  flex: 0 0 64px !important;
+}
+.wrap > header.brand .brand-name {
+  display: block !important;
+  font-family: "Archivo Narrow", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+</style>
+<link rel="icon" href="/brand/logo-circle-96.png" type="image/png">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <a href="/" style="display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;flex:1">
+      <div class="logo"></div>
+      <div class="brand-name">Parents for North Carolina<br>Public Schools</div>
+    </a>
+  </header>
+
+  <div class="internal-banner">
+    <span class="lock">Internal</span>
+    <div class="msg">For trained organizers and core leaders only. <strong>Please don't post this URL publicly</strong> — share it directly with people you've onboarded.</div>
+  </div>
+
+  <div class="eyebrow">Organizing toolkit</div>
+  <h1>Tools for the people<br/>doing the work.</h1>
+  <p class="lede">Materials, scripts, structures, and resources for the core organizing team. Pick the toolkit you need.</p>
+
+  <div style="background:var(--paper-2);border:1.5px dashed var(--ink);border-radius:10px;padding:14px 18px;margin:0 0 22px;font-size:13.5px;line-height:1.55">
+    <strong>⚠ Template note:</strong> the cards below link to the Missouri team's toolkit Google Docs as <strong>placeholders</strong>. Swap each link for your own NC toolkit doc. The HTML subpages (<code>main-toolkit/</code>, <code>admin-toolkit/</code>, <code>dismissal-flyering/</code>, <code>core-team/</code>, <code>organizing-model/</code>) are scaffolding you can customize or delete. Also rename this folder from <code>organize-nc-2026-CHANGE-ME/</code> to your own unguessable slug before launching.
+  </div>
+
+  <div class="tk-grid">
+    <a class="tk-card c-sun" href="./main-toolkit/">
+      <div class="tk-num">— 01</div>
+      <h3>Main toolkit</h3>
+      <p>Core organizing materials, talking points, escalation paths, and the standard kit every trained organizer should know.</p>
+      <span class="tk-cta">Open →</span>
+    </a>
+
+    <a class="tk-card c-rose" href="./admin-toolkit/">
+      <div class="tk-num">— 02</div>
+      <h3>Administrators toolkit</h3>
+      <p>For people running the show: list management, Airtable, scheduling, comms, and back-office workflows.</p>
+      <span class="tk-cta">Open →</span>
+    </a>
+
+    <a class="tk-card c-plum" href="./dismissal-flyering/">
+      <div class="tk-num">— 03</div>
+      <h3>Canvassing flyer</h3>
+      <p>The printable district-tailored flyer to hand out at dismissal lines, park playdates, youth sports, and storefronts.</p>
+      <span class="tk-cta">Open →</span>
+    </a>
+
+    <a class="tk-card c-teal" href="https://docs.google.com/document/d/1RuEldnpxRA5UhC9u0_4R_yKqirSgJkxiW8VNH8Jtft4/edit?tab=t.0" target="_blank" rel="noopener">
+      <div class="tk-num">— 04</div>
+      <h3>Relational canvassing toolkit</h3>
+      <p>Script, flow, and follow-up for canvassing at playgrounds, dismissal, park playdates, youth sports, and storefronts.</p>
+      <span class="tk-cta">Open →</span>
+    </a>
+
+    <a class="tk-card c-tangerine" href="https://tinyurl.com/schoolboardparenttoolkit" target="_blank" rel="noopener">
+      <div class="tk-num">— 05</div>
+      <h3>Board resolution toolkit · Parents &amp; allies</h3>
+      <p>How parents and supporters can push their local school board to pass a resolution opposing Amendment X.</p>
+      <span class="tk-cta">Open →</span>
+    </a>
+
+    <a class="tk-card c-sun" href="https://tinyurl.com/schoolboardmembertoolkit" target="_blank" rel="noopener">
+      <div class="tk-num">— 06</div>
+      <h3>Board resolution toolkit · Board members</h3>
+      <p>Model resolution language and process notes for school board members ready to take a position.</p>
+      <span class="tk-cta">Open →</span>
+    </a>
+
+    <a class="tk-card c-plum" href="https://docs.google.com/document/d/1Pqc3AteVqAFG7PsNzrPANxx9TWrcmWG3g-I_akdw6rY/edit?tab=t.0" target="_blank" rel="noopener">
+      <div class="tk-num">— 07</div>
+      <h3>Amplifier toolkit</h3>
+      <p>Script, flow, and follow-up materials for Amplifier shifts — the core list-building conversation.</p>
+      <span class="tk-cta">Open →</span>
+    </a>
+
+    <a class="tk-card c-rose" href="https://docs.google.com/document/d/1n8EQME-TbwjLiCz1S68W3mk5M7RlQwqlKwCmWTgPvDE/edit?tab=t.0" target="_blank" rel="noopener">
+      <div class="tk-num">— 08</div>
+      <h3>House meeting toolkit</h3>
+      <p>Everything you need to host a house meeting: agenda, invites, opening, ask, and follow-up.</p>
+      <span class="tk-cta">Open →</span>
+    </a>
+  </div>
+
+  <!-- ORGANIZING MODEL — embedded below the cards, scaled down -->
+  <section class="org-model-section">
+    <div class="om-head">
+      <div>
+        <div class="om-tag">Our organizing model</div>
+        <h2 class="om-title">The people pipeline + team structure.</h2>
+      </div>
+      <a class="om-link" href="./organizing-model/" target="_blank" rel="noopener">Open full-size →</a>
+    </div>
+    <div class="om-frame">
+      <iframe src="./organizing-model/" title="Our organizing model" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <footer class="internal-foot">
+    Internal — for trained organizers only. Please don't post this URL publicly.
+    <div class="legal">Paid for by Parents for North Carolina Public Schools, [TREASURER NAME]</div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Log a conversation · Amplifier · Parents for NC Public Schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#E9E5CE; --paper-2:#D9D5C0; --card-bg:#F5F1DA;
+  --ink:#1A2418; --rose:#B25048; --sun:#C99633; --teal:#2F5E3D; --plum:#3E4F6E;
+  --muted:rgba(26,36,24,0.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+body{display:flex;flex-direction:column}
+a{color:var(--rose)}
+button{font:inherit;cursor:pointer}
+
+.wrap{max-width:560px;margin:0 auto;padding:22px 22px 40px;width:100%;flex:1;display:flex;flex-direction:column}
+
+/* Brand */
+header.brand{display:flex;justify-content:center;margin:0 0 18px}
+header.brand img.logo{width:180px;height:180px;border-radius:50%;display:block;max-width:55vw;max-height:55vw}
+
+/* Hero */
+.eyebrow{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+h1{
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;
+  letter-spacing:.005em;line-height:.92;
+  font-size:clamp(36px, 9vw, 56px);
+  margin-bottom:12px;
+}
+h1 .a{color:var(--rose)}
+.lede{font-size:16px;line-height:1.5;max-width:42ch;margin-bottom:20px;color:var(--ink)}
+
+/* Progress card */
+.progress-card{
+  background:var(--ink);color:var(--paper);
+  border-radius:12px;padding:14px 18px;margin-bottom:18px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.progress-card .who{font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.04em;color:var(--sun)}
+.progress-card .counts{display:flex;gap:12px}
+.progress-card .count{
+  display:flex;flex-direction:column;align-items:center;
+  background:var(--sun);color:var(--ink);
+  padding:7px 12px;border-radius:8px;min-width:60px;
+}
+.progress-card .count.teal{background:var(--teal);color:#fff}
+.progress-card .num{font-family:"Archivo Narrow",sans-serif;font-weight:800;font-size:22px;line-height:1}
+.progress-card .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-top:2px;font-weight:700}
+.progress-card .change-link{font-size:11px;text-decoration:underline;color:var(--paper);opacity:.7;cursor:pointer;background:transparent;border:0;padding:0;display:block;margin-top:3px}
+
+/* Form card */
+.form-card{
+  background:var(--paper-2);border:2px solid var(--ink);border-radius:14px;
+  padding:22px 20px;margin-bottom:18px;
+}
+.form-card h3{font-family:"Archivo Narrow",sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.005em;line-height:1.05;margin-bottom:4px}
+.form-card .sub{font-size:13px;color:var(--ink);opacity:.7;margin-bottom:16px;line-height:1.45}
+
+.field{margin:0 0 12px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;letter-spacing:.02em}
+.field label .req{color:var(--rose);font-weight:700}
+.field label .opt{color:var(--ink);opacity:.5;font-weight:500;font-size:11px;letter-spacing:.02em}
+.field input, .field select, .field textarea{
+  width:100%;padding:12px 13px;border:1.5px solid var(--ink);border-radius:8px;
+  background:var(--paper);font:inherit;font-size:16px;color:var(--ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field textarea{min-height:80px;resize:vertical;font-family:inherit}
+.honeypot{position:absolute;left:-9999px;opacity:0;pointer-events:none}
+
+/* Conv buttons */
+.conv-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 4px}
+.conv-pick button{
+  padding:10px 6px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.06em;color:var(--ink);
+  cursor:pointer;line-height:1.2;
+}
+.conv-pick button.active{background:var(--rose);color:#fff;border-color:var(--rose)}
+.conv-pick button .num{display:block;font-size:18px;margin-bottom:1px}
+.conv-pick button .lbl{display:block;font-size:9px;opacity:.85;letter-spacing:.08em}
+
+/* Interest checkboxes */
+.interest-checks{display:flex;flex-direction:column;gap:6px;margin:0 0 8px}
+.interest-checks label{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:var(--paper);border:1.5px solid var(--ink);border-radius:8px;
+  font-size:14px;line-height:1.3;cursor:pointer;
+  transition:background 0.12s, border-color 0.12s;
+}
+.interest-checks label:has(input:checked){background:var(--sun);border-color:var(--ink)}
+.interest-checks input[type=checkbox]{margin:0;flex:0 0 auto;width:18px;height:18px;cursor:pointer;accent-color:var(--rose)}
+.interest-checks span{flex:1;font-weight:500}
+
+.submit-btn{
+  width:100%;display:block;
+  font-family:"DM Sans",sans-serif;font-weight:700;font-size:16px;
+  background:var(--rose);color:#fff;border:none;
+  padding:15px 20px;border-radius:10px;cursor:pointer;
+  transition:background 0.15s;margin-top:4px;
+}
+.submit-btn:hover{background:#9c4239}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+.status-msg{font-size:13px;margin-top:8px;color:var(--rose);font-weight:600;text-align:center;min-height:18px}
+
+/* Identity gate */
+.gate{
+  background:var(--sun);color:var(--ink);
+  border:2px solid var(--ink);border-radius:14px;
+  padding:22px 20px;margin-bottom:18px;
+}
+.gate h3{font-family:"Archivo Narrow",sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;margin-bottom:6px}
+.gate p{font-size:14px;line-height:1.5;margin-bottom:14px}
+
+/* Thanks card */
+.thanks{
+  background:var(--teal);color:#fff;
+  border:2px solid var(--ink);border-radius:14px;padding:24px 20px;text-align:center;
+  margin-bottom:18px;display:none;
+}
+.thanks.show{display:block}
+.thanks h2{font-family:"Archivo Narrow",sans-serif;font-weight:800;font-size:28px;text-transform:uppercase;margin-bottom:8px}
+.thanks p{font-size:15px;line-height:1.5;margin-bottom:6px}
+.thanks .stats{margin:14px 0;display:flex;justify-content:center;gap:24px}
+.thanks .stat{text-align:center}
+.thanks .stat .n{font-family:"Archivo Narrow",sans-serif;font-weight:800;font-size:32px;line-height:1;color:var(--sun)}
+.thanks .stat .l{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.85;margin-top:4px}
+.thanks .next-btn{
+  display:inline-block;margin-top:6px;padding:10px 22px;border-radius:999px;
+  background:#fff;color:var(--teal);font-weight:700;text-decoration:none;border:0;cursor:pointer;
+}
+
+.fine{font-size:12px;color:var(--ink);opacity:.6;text-align:center;line-height:1.4;margin-top:auto;padding-top:18px}
+.fine a{color:inherit}
+
+/* Tab nav */
+.tab-nav{display:flex;gap:6px;margin:0 0 14px;border-bottom:2px solid var(--ink);padding-bottom:0}
+.tab-nav button{
+  background:transparent;border:0;padding:10px 14px;
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:13px;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--ink);opacity:.55;cursor:pointer;
+  border-radius:8px 8px 0 0;
+  border:1.5px solid transparent;border-bottom:none;
+  margin-bottom:-2px;
+}
+.tab-nav button.active{opacity:1;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tab-nav button .badge{
+  display:inline-block;background:var(--rose);color:#fff;font-family:"JetBrains Mono",monospace;font-size:10px;
+  padding:1px 5px;border-radius:999px;margin-left:5px;font-weight:600;
+}
+.tab-nav button.active .badge{background:var(--sun);color:var(--ink)}
+
+/* My voters list */
+.voters-list{display:flex;flex-direction:column;gap:12px}
+.voter-card{
+  background:#fff;border:2px solid var(--ink);border-radius:14px;
+  padding:0;overflow:hidden;cursor:pointer;
+  transition:transform 0.12s, box-shadow 0.12s;
+}
+.voter-card:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)}
+.voter-card .vheader{
+  padding:14px 16px;
+  background:var(--rose);color:#fff;
+  border-bottom:2px solid var(--ink);
+}
+.voter-card:nth-child(4n+1) .vheader{background:var(--rose);color:#fff}
+.voter-card:nth-child(4n+2) .vheader{background:var(--sun);color:var(--ink)}
+.voter-card:nth-child(4n+3) .vheader{background:var(--teal);color:#fff}
+.voter-card:nth-child(4n+4) .vheader{background:var(--plum);color:#fff}
+.voter-card .vname{font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-size:18px;line-height:1.1;margin-bottom:2px}
+.voter-card .vmeta{font-size:12px;opacity:.85;font-weight:500}
+.voter-card .vbody{padding:14px 16px;background:var(--paper-2)}
+.voter-card .convs{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.voter-card .conv-row{
+  background:#fff;border:1px solid rgba(26,36,24,0.2);border-radius:8px;
+  padding:8px 10px;font-size:13px;line-height:1.4;
+}
+.voter-card .conv-row .ctop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px}
+.voter-card .conv-row .clabel{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.06em;color:var(--rose)}
+.voter-card .conv-row .cdate{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink);opacity:.6}
+.voter-card .conv-row .cresult{font-weight:600;color:var(--ink)}
+.voter-card .conv-row .cnotes{margin-top:2px;color:var(--ink);opacity:.8}
+.voter-card .next-action{
+  display:block;width:100%;padding:11px 14px;background:var(--ink);color:var(--paper);border:0;border-radius:8px;
+  font-family:"DM Sans",sans-serif;font-weight:700;font-size:14px;text-align:center;cursor:pointer;
+  letter-spacing:.01em;
+}
+.voter-card .next-action.done{background:var(--teal);cursor:default}
+.voter-card .next-action:hover:not(.done){background:var(--rose)}
+.voters-empty{text-align:center;padding:24px;background:var(--paper-2);border:1.5px dashed var(--ink);border-radius:12px;font-size:14px;line-height:1.5;color:var(--ink);opacity:.7}
+
+/* Follow-up banner (in Log tab when coming from My Voters click) */
+.followup-banner{
+  background:var(--teal);color:#fff;padding:12px 16px;border-radius:10px;
+  border:2px solid var(--ink);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.followup-banner .label{font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.04em}
+.followup-banner .clear-btn{
+  background:transparent;color:#fff;border:1.5px solid #fff;border-radius:999px;
+  padding:4px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <img class="logo" src="assets/pfmps.png" alt="Parents for North Carolina Public Schools" />
+  </header>
+
+  <h1 style="text-align:center">Amplifier <span class="a">log</span></h1>
+  <p class="lede" style="text-align:center;margin-left:auto;margin-right:auto">Submit one entry per voter conversation. Everything feeds the master list.</p>
+  <p style="margin:0 0 22px;font-size:14px;text-align:center"><a href="https://docs.google.com/document/d/1Pqc3AteVqAFG7PsNzrPANxx9TWrcmWG3g-I_akdw6rY/edit?tab=t.0" target="_blank" rel="noopener" style="display:inline-block;background:var(--plum);color:#fff;padding:9px 16px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid var(--plum)">→ Open the Amplifier Toolkit</a> <span style="font-size:12px;opacity:.7;display:block;margin-top:4px">Scripts and talking points</span></p>
+
+  <!-- IDENTITY GATE -->
+  <div class="gate" id="gate">
+    <h3>Who's logging?</h3>
+    <p>First time? Just enter your email — we'll remember on this device. Your conversation history stays tied to your email so we can show your progress and credit your work.</p>
+    <div class="field">
+      <label for="amp-email">Your email <span class="req">*</span></label>
+      <input id="amp-email" type="email" autocomplete="email" placeholder="you@email.com" />
+    </div>
+    <div class="field">
+      <label for="amp-name">Your name</label>
+      <input id="amp-name" type="text" autocomplete="name" placeholder="First + last" />
+    </div>
+    <button class="submit-btn" id="gate-btn">Start logging →</button>
+  </div>
+
+  <!-- PROGRESS HEADER (after gate) -->
+  <div class="progress-card" id="progress" style="display:none">
+    <div>
+      <div class="who" id="who-name">—</div>
+      <button class="change-link" id="change-amp">Not you?</button>
+    </div>
+    <div class="counts">
+      <div class="count"><div class="num" id="ct-voters">0</div><div class="lbl">Voters</div></div>
+      <div class="count teal"><div class="num" id="ct-convs">0</div><div class="lbl">Convs</div></div>
+    </div>
+  </div>
+
+  <!-- TAB NAV (visible post-gate) -->
+  <div class="tab-nav" id="tab-nav" style="display:none">
+    <button type="button" id="tab-log" class="active">Log a convo</button>
+    <button type="button" id="tab-voters">My voters <span class="badge" id="tab-voter-count">0</span></button>
+  </div>
+
+  <!-- THANKS -->
+  <div class="thanks" id="thanks">
+    <h2>Logged.</h2>
+    <p id="thanks-detail">—</p>
+    <div class="stats">
+      <div class="stat"><div class="n" id="t-voters">0</div><div class="l">Unique voters</div></div>
+      <div class="stat"><div class="n" id="t-convs">0</div><div class="l">Conversations</div></div>
+    </div>
+    <p style="font-size:13px;opacity:.85">20 leaders × 5 amplifiers × 10 voters each = 1,000 votes. Yours count.</p>
+    <button class="next-btn" id="log-another">Log another →</button>
+  </div>
+
+  <!-- FORM -->
+  <div id="form-view" style="display:none">
+    <div class="followup-banner" id="followup-banner" style="display:none">
+      <div>
+        <div class="label">Follow-up conversation</div>
+        <div style="font-size:14px;margin-top:2px" id="followup-name">—</div>
+      </div>
+      <button type="button" class="clear-btn" id="clear-followup">New voter</button>
+    </div>
+    <div class="form-card">
+    <h3 id="voter-section-title">The voter you talked to</h3>
+    <div class="sub" id="voter-section-sub">Required: name. Add phone/email/zip when you have it — that's how the campaign reaches them for postcards + phonebanking.</div>
+    <form id="log-form" autocomplete="on" novalidate>
+      <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="followup_voter_id" id="f-followup-id" value="" />
+      <div class="field-row">
+        <div class="field">
+          <label for="f-first">First name <span class="req">*</span></label>
+          <input id="f-first" name="voter_first" type="text" autocomplete="given-name" required />
+        </div>
+        <div class="field">
+          <label for="f-last">Last name <span class="req">*</span></label>
+          <input id="f-last" name="voter_last" type="text" autocomplete="family-name" required />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-phone">Phone <span class="opt">(strongly recommended)</span></label>
+          <input id="f-phone" name="voter_phone" type="tel" autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label for="f-zip">ZIP <span class="opt">(if known)</span></label>
+          <input id="f-zip" name="voter_zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-email">Email <span class="opt">(if you have it)</span></label>
+        <input id="f-email" name="voter_email" type="email" autocomplete="email" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-street">Street address <span class="opt">(optional)</span></label>
+          <input id="f-street" name="voter_street" type="text" autocomplete="street-address" />
+        </div>
+        <div class="field">
+          <label for="f-city">City <span class="opt">(optional)</span></label>
+          <input id="f-city" name="voter_city" type="text" autocomplete="address-level2" />
+        </div>
+      </div>
+
+      <h3 style="margin-top:14px">Which conversation?</h3>
+      <div class="sub">Pick the one you just had with them.</div>
+      <div class="conv-pick" id="conv-pick">
+        <button type="button" data-conv="1"><span class="num">1</span><span class="lbl">Stakes + No commit</span></button>
+        <button type="button" data-conv="2"><span class="num">2</span><span class="lbl">Vote plan</span></button>
+        <button type="button" data-conv="3"><span class="num">3</span><span class="lbl">Election day</span></button>
+      </div>
+      <input type="hidden" name="conversation_number" id="f-conv" value="" />
+
+      <h3 style="margin-top:14px">Outcome</h3>
+      <div class="sub" id="outcome-hint">Pick a conversation above to see the right options.</div>
+      <div class="field">
+        <select id="f-outcome" name="outcome" required disabled>
+          <option value="">Pick a conversation first…</option>
+        </select>
+      </div>
+
+      <h3 style="margin-top:14px">Anything else? <span style="font-size:12px;font-weight:normal;opacity:.7">(optional, pick any)</span></h3>
+      <div class="sub" style="margin-bottom:8px">Did they say they want to do more than vote? Flag it here. We'll loop them in.</div>
+      <div class="interest-checks" id="interest-checks">
+        <label><input type="checkbox" name="interest" value="Wants onboarding call" /> <span>Wants to come to an onboarding call</span></label>
+        <label><input type="checkbox" name="interest" value="Wants to volunteer" /> <span>Wants to volunteer for the campaign</span></label>
+        <label><input type="checkbox" name="interest" value="Wants to amplify too" /> <span>Wants to become an amplifier themselves</span></label>
+        <label><input type="checkbox" name="interest" value="Wants postcards/yard signs" /> <span>Wants postcards / yard signs / materials</span></label>
+        <label><input type="checkbox" name="interest" value="Will share with their network" /> <span>Will share / forward to their own network</span></label>
+      </div>
+
+      <div class="field">
+        <label for="f-notes">Notes <span class="opt">(stakes, questions, follow-up needed)</span></label>
+        <textarea id="f-notes" name="notes" placeholder="What did they care about? Any questions? Anything to remember next time?"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">Submit conversation →</button>
+      <div class="status-msg" id="status-msg"></div>
+    </form>
+    </div>
+  </div>
+
+  <!-- MY VOTERS VIEW -->
+  <div id="voters-view" style="display:none">
+    <div class="form-card" style="background:var(--card-bg);margin-bottom:14px">
+      <h3 style="margin-bottom:6px">Your voters</h3>
+      <div class="sub" style="margin-bottom:0">Everyone you've logged at least one conversation with. Tap a card to see full history.</div>
+    </div>
+    <div class="voters-list" id="voters-list"></div>
+    <div class="voters-empty" id="voters-empty" style="display:none">
+      No voters logged yet. Switch to <b>Log a convo</b> and submit your first conversation to start your list.
+    </div>
+  </div>
+
+  <p class="fine">Stuck? Email <a href="mailto:info@parents4ncpublicschools.org">info@parents4ncpublicschools.org</a> and your trainer will reach out.<br/>Paid for by Parents for North Carolina Public Schools, [TREASURER NAME].</p>
+</div>
+
+<script>
+const WORKER = 'https://YOUR-FORM-ENDPOINT.example.com';
+
+// Identity persistence
+function getAmpEmail(){ return localStorage.getItem('amplifier_email') || ''; }
+function setAmp(email, name){
+  localStorage.setItem('amplifier_email', email);
+  if (name) localStorage.setItem('amplifier_name', name);
+}
+function clearAmp(){
+  localStorage.removeItem('amplifier_email');
+  localStorage.removeItem('amplifier_name');
+}
+
+// Load progress for current amplifier
+async function loadProgress(){
+  const email = getAmpEmail();
+  if (!email) return;
+  try {
+    const r = await fetch(`${WORKER}/amplifier-progress?email=${encodeURIComponent(email)}`);
+    const d = await r.json();
+    document.getElementById('ct-voters').textContent = d.unique_voters || 0;
+    document.getElementById('ct-convs').textContent = d.total_conversations || 0;
+    document.getElementById('who-name').textContent = d.amplifier_name || email;
+  } catch {}
+}
+
+// Show form view (post-gate)
+function showFormView(){
+  document.getElementById('gate').style.display = 'none';
+  document.getElementById('progress').style.display = 'flex';
+  document.getElementById('tab-nav').style.display = 'flex';
+  document.getElementById('form-view').style.display = 'block';
+  document.getElementById('voters-view').style.display = 'none';
+  document.getElementById('thanks').classList.remove('show');
+  document.getElementById('tab-log').classList.add('active');
+  document.getElementById('tab-voters').classList.remove('active');
+  loadProgress();
+  loadVoters();  // pre-fetch in background so the badge count is fresh
+}
+
+// Render voters list
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+async function loadVoters(){
+  const email = getAmpEmail();
+  if (!email) return;
+  try {
+    const r = await fetch(`${WORKER}/amplifier-voters?email=${encodeURIComponent(email)}`);
+    const d = await r.json();
+    const voters = d.voters || [];
+    document.getElementById('tab-voter-count').textContent = voters.length;
+    const listEl = document.getElementById('voters-list');
+    const emptyEl = document.getElementById('voters-empty');
+    if (voters.length === 0) {
+      listEl.innerHTML = '';
+      emptyEl.style.display = 'block';
+      return;
+    }
+    emptyEl.style.display = 'none';
+    listEl.innerHTML = voters.map(v => {
+      const convsHtml = v.conversations.map(c => {
+        const notesOnly = (c.notes||'').replace(/^Amplifier: [^·]+·?\s*/, '').replace(/^Notes:\s*/, '');
+        return `<div class="conv-row">
+          <div class="ctop">
+            <span class="clabel">${escapeHtml(c.event)}</span>
+            <span class="cdate">${escapeHtml(c.date)}</span>
+          </div>
+          <div class="cresult">${escapeHtml(c.result)}</div>
+          ${notesOnly ? `<div class="cnotes">${escapeHtml(notesOnly)}</div>` : ''}
+        </div>`;
+      }).join('');
+      // What conversation is next?
+      const had = new Set(v.conversations.map(c => c.event));
+      let nextNum = 0, nextLabel = '';
+      if (!had.has('Amp Conv 1 — Stakes'))         { nextNum = 1; nextLabel = 'Log Conv 1 (stakes)'; }
+      else if (!had.has('Amp Conv 2 — Vote plan')) { nextNum = 2; nextLabel = 'Log Conv 2 (vote plan)'; }
+      else if (!had.has('Amp Conv 3 — Election day')){ nextNum = 3; nextLabel = 'Log Conv 3 (election day)'; }
+      else                                          { nextLabel = 'All 3 conversations done ✓'; }
+      const metaBits = [v.phone, v.email, v.zip].filter(Boolean).join(' · ') || 'No contact info yet';
+      const dataAttrs = `data-id="${escapeHtml(v.id)}" data-name="${escapeHtml(v.name)}" data-phone="${escapeHtml(v.phone)}" data-email="${escapeHtml(v.email)}" data-zip="${escapeHtml(v.zip)}" data-city="${escapeHtml(v.city)}" data-next="${nextNum}"`;
+      return `<div class="voter-card">
+        <div class="vheader">
+          <div class="vname">${escapeHtml(v.name)}</div>
+          <div class="vmeta">${escapeHtml(metaBits)}</div>
+        </div>
+        <div class="vbody">
+          <div class="convs">${convsHtml}</div>
+          <button class="next-action${nextNum===0?' done':''}" type="button" ${dataAttrs} ${nextNum===0?'disabled':''}>${escapeHtml(nextLabel)}${nextNum>0?' →':''}</button>
+        </div>
+      </div>`;
+    }).join('');
+    // Wire up next-action buttons
+    listEl.querySelectorAll('button.next-action').forEach(btn => {
+      if (btn.classList.contains('done')) return;
+      btn.addEventListener('click', () => startFollowUp({
+        id: btn.dataset.id, name: btn.dataset.name, phone: btn.dataset.phone,
+        email: btn.dataset.email, zip: btn.dataset.zip, city: btn.dataset.city,
+        nextNum: btn.dataset.next,
+      }));
+    });
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+// Follow-up flow: click a voter's "Log next conversation" → switches to Log tab
+// with voter info pre-filled and next conv pre-selected. Voter inputs become read-only
+// so they can't typo a name + create a duplicate contact.
+function startFollowUp(v) {
+  // Switch to Log tab
+  document.getElementById('tab-log').classList.add('active');
+  document.getElementById('tab-voters').classList.remove('active');
+  document.getElementById('form-view').style.display = 'block';
+  document.getElementById('voters-view').style.display = 'none';
+  document.getElementById('thanks').classList.remove('show');
+  // Pre-fill voter info + lock
+  document.getElementById('f-first').value = v.name.split(' ').slice(0, -1).join(' ') || v.name;
+  document.getElementById('f-last').value = v.name.split(' ').slice(-1)[0] || '';
+  document.getElementById('f-phone').value = v.phone || '';
+  document.getElementById('f-email').value = v.email || '';
+  document.getElementById('f-zip').value = v.zip || '';
+  document.getElementById('f-city').value = v.city || '';
+  ['f-first','f-last','f-phone','f-email','f-zip','f-city','f-street'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.readOnly = true;
+  });
+  document.getElementById('f-followup-id').value = v.id;
+  // Banner
+  document.getElementById('followup-banner').style.display = 'flex';
+  document.getElementById('followup-name').textContent = v.name + ' · Conv ' + v.nextNum;
+  document.getElementById('voter-section-title').textContent = 'Voter info (locked)';
+  document.getElementById('voter-section-sub').textContent = 'Following up with someone you already logged. Voter details are locked to prevent duplicates.';
+  // Pre-select next conv
+  document.querySelectorAll('#conv-pick button').forEach(b => {
+    b.classList.toggle('active', b.dataset.conv === String(v.nextNum));
+  });
+  document.getElementById('f-conv').value = String(v.nextNum);
+  setOutcomeOptions(String(v.nextNum));
+  // Clear outcome + notes + interests from any prior submit
+  document.getElementById('f-outcome').value = '';
+  document.getElementById('f-notes').value = '';
+  document.querySelectorAll('#interest-checks input[type=checkbox]').forEach(c => { c.checked = false; });
+  window.scrollTo(0, 0);
+}
+function clearFollowUp() {
+  // Unlock + clear
+  ['f-first','f-last','f-phone','f-email','f-zip','f-city','f-street'].forEach(id => {
+    const el = document.getElementById(id); if (el) { el.readOnly = false; el.value = ''; }
+  });
+  document.getElementById('f-followup-id').value = '';
+  document.getElementById('followup-banner').style.display = 'none';
+  document.getElementById('voter-section-title').textContent = 'The voter you talked to';
+  document.getElementById('voter-section-sub').textContent = 'Required: name. Add phone/email/zip when you have it — that\'s how the campaign reaches them for postcards + phonebanking.';
+  document.querySelectorAll('#conv-pick button').forEach(b => b.classList.remove('active'));
+  document.getElementById('f-conv').value = '';
+  document.getElementById('f-outcome').innerHTML = '<option value="">Pick a conversation first…</option>';
+  document.getElementById('f-outcome').disabled = true;
+  document.getElementById('outcome-hint').textContent = 'Pick a conversation above to see the right options.';
+  document.querySelectorAll('#interest-checks input[type=checkbox]').forEach(c => { c.checked = false; });
+  document.getElementById('f-notes').value = '';
+}
+document.getElementById('clear-followup').addEventListener('click', clearFollowUp);
+
+// Tab switching
+document.getElementById('tab-log').addEventListener('click', () => {
+  document.getElementById('tab-log').classList.add('active');
+  document.getElementById('tab-voters').classList.remove('active');
+  document.getElementById('form-view').style.display = 'block';
+  document.getElementById('voters-view').style.display = 'none';
+  document.getElementById('thanks').classList.remove('show');
+  window.scrollTo(0, 0);
+});
+document.getElementById('tab-voters').addEventListener('click', () => {
+  document.getElementById('tab-voters').classList.add('active');
+  document.getElementById('tab-log').classList.remove('active');
+  document.getElementById('form-view').style.display = 'none';
+  document.getElementById('voters-view').style.display = 'block';
+  document.getElementById('thanks').classList.remove('show');
+  loadVoters();
+  window.scrollTo(0, 0);
+});
+
+// Gate / identity entry
+document.getElementById('gate-btn').addEventListener('click', () => {
+  const email = document.getElementById('amp-email').value.trim().toLowerCase();
+  const name = document.getElementById('amp-name').value.trim();
+  if (!email || !email.includes('@')) {
+    document.getElementById('amp-email').focus();
+    return;
+  }
+  setAmp(email, name);
+  showFormView();
+});
+document.getElementById('change-amp').addEventListener('click', () => {
+  clearAmp();
+  document.getElementById('gate').style.display = 'block';
+  document.getElementById('progress').style.display = 'none';
+  document.getElementById('form-view').style.display = 'none';
+  document.getElementById('thanks').classList.remove('show');
+});
+
+// Conv picker — also swaps the outcome dropdown options to match the canonical xls
+const OUTCOMES = {
+  '1': {
+    hint: 'First conversation: ground in stakes, try to get a verbal NO commitment.',
+    options: [
+      'Not scheduled',
+      'Scheduled',
+      'Committed to vote NO',
+      'Not sure if / how they will vote',
+      'Committed to vote YES',
+    ],
+  },
+  '2': {
+    hint: 'Second conversation: affirm the NO, build a vote plan (when / where / how).',
+    options: [
+      'Not scheduled',
+      'Scheduled',
+      'Committed to vote NO early',
+      'Committed to vote NO on [ELECTION DATE]',
+      'Not sure if they will vote, may vote YES',
+    ],
+  },
+  '3': {
+    hint: 'Election Day check-in: accountability to the vote plan.',
+    options: [
+      'Not scheduled',
+      'Scheduled',
+      'Voted NO early',
+      'Voted NO on election day',
+      'Did not vote / voted YES',
+    ],
+  },
+};
+function setOutcomeOptions(convNum) {
+  const sel = document.getElementById('f-outcome');
+  const hint = document.getElementById('outcome-hint');
+  const spec = OUTCOMES[convNum];
+  if (!spec) return;
+  hint.textContent = spec.hint;
+  sel.disabled = false;
+  sel.innerHTML = '<option value="">Pick the outcome…</option>' +
+    spec.options.map(o => `<option value="${o}">${o}</option>`).join('');
+}
+document.querySelectorAll('#conv-pick button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#conv-pick button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('f-conv').value = btn.dataset.conv;
+    setOutcomeOptions(btn.dataset.conv);
+  });
+});
+
+// Form submit
+document.getElementById('log-form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const status = document.getElementById('status-msg');
+  const btn = document.getElementById('submit-btn');
+  status.textContent = '';
+  const fd = new FormData(ev.target);
+  if (!fd.get('conversation_number')) {
+    status.textContent = 'Pick which conversation (1, 2, or 3).';
+    return;
+  }
+  if (!fd.get('outcome')) {
+    status.textContent = 'Pick the outcome.';
+    return;
+  }
+  btn.disabled = true; btn.textContent = 'Logging…';
+
+  const interests = fd.getAll('interest');
+  const payload = {
+    website: fd.get('website'),
+    amplifier_email: getAmpEmail(),
+    amplifier_name: localStorage.getItem('amplifier_name') || '',
+    followup_voter_id: fd.get('followup_voter_id') || '',
+    voter_first: fd.get('voter_first'),
+    voter_last: fd.get('voter_last'),
+    voter_phone: fd.get('voter_phone'),
+    voter_email: fd.get('voter_email'),
+    voter_street: fd.get('voter_street'),
+    voter_city: fd.get('voter_city'),
+    voter_zip: fd.get('voter_zip'),
+    conversation_number: fd.get('conversation_number'),
+    outcome: fd.get('outcome'),
+    interests: interests,
+    notes: fd.get('notes'),
+  };
+
+  try {
+    const res = await fetch(`${WORKER}/amplifier-log`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const d = await res.json();
+    if (!res.ok) {
+      status.textContent = d.error || 'Something went wrong. Try again.';
+      btn.disabled = false; btn.textContent = 'Submit conversation →';
+      return;
+    }
+    // Show thanks
+    document.getElementById('form-view').style.display = 'none';
+    document.getElementById('thanks-detail').textContent =
+      `${d.voter_name} — ${d.conversation}`;
+    document.getElementById('t-voters').textContent = d.unique_voters || 0;
+    document.getElementById('t-convs').textContent = d.total_conversations || 0;
+    document.getElementById('ct-voters').textContent = d.unique_voters || 0;
+    document.getElementById('ct-convs').textContent = d.total_conversations || 0;
+    document.getElementById('thanks').classList.add('show');
+    loadVoters();  // refresh My Voters badge + list in the background
+    window.scrollTo(0, 0);
+  } catch (err) {
+    status.textContent = 'Network error. Try again.';
+    btn.disabled = false; btn.textContent = 'Submit conversation →';
+  }
+});
+
+document.getElementById('log-another').addEventListener('click', () => {
+  document.getElementById('log-form').reset();
+  clearFollowUp();
+  document.getElementById('thanks').classList.remove('show');
+  document.getElementById('form-view').style.display = 'block';
+  window.scrollTo(0, 0);
+});
+
+// On load
+if (getAmpEmail()) {
+  showFormView();
+}
+</script>
+</body>
+</html>

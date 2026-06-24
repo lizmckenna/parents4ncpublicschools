@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Parent leaders · Parents for North Carolina Public Schools</title>
+<meta property="og:title" content="Parent leaders · Parents for North Carolina Public Schools" />
+<meta property="og:description" content="The North Carolina parents organizing to defend public schools and defeat Amendment X." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#E9E5CE; --paper-2:#D9D5C0; --ink:#1A2418;
+  --rose:#B25048; --sun:#C99633; --teal:#2F5E3D; --plum:#3E4F6E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 22px 60px}
+
+/* Brand */
+header.brand{display:flex;justify-content:center;margin:0 0 22px}
+header.brand img.logo{width:120px;height:120px;border-radius:50%;display:block}
+
+/* Hero */
+.eyebrow{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin-bottom:8px;text-align:center}
+h1{font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.92;font-size:clamp(40px,7vw,68px);margin:0 0 14px;text-align:center}
+h1 .a{color:var(--rose)}
+.lede{font-size:17px;line-height:1.55;max-width:60ch;margin:0 auto 40px;color:var(--ink);text-align:center}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;margin:0 0 40px}
+.card{
+  border:2.5px solid var(--ink);border-radius:16px;
+  padding:22px 18px 18px;text-align:center;cursor:pointer;
+  transition:transform .15s, box-shadow .15s;
+  display:flex;flex-direction:column;align-items:center;
+  box-shadow:3px 4px 0 var(--ink);
+}
+.card:hover{transform:translate(-2px,-3px);box-shadow:5px 6px 0 var(--ink)}
+.card.bg-sun  {background:var(--sun);  color:var(--ink)}
+.card.bg-rose {background:var(--rose); color:#fff}
+.card.bg-teal {background:var(--teal); color:#fff}
+.card.bg-plum {background:var(--plum); color:#fff}
+.photo{
+  width:140px;height:140px;border-radius:50%;
+  border:3px solid var(--ink);
+  background-color:var(--paper-2);background-size:cover;background-position:center center;
+  margin-bottom:14px;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.name{font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-size:26px;line-height:1;letter-spacing:.005em;margin-bottom:5px}
+.school{font-size:13px;font-weight:600;line-height:1.35;margin-bottom:14px;min-height:38px;opacity:.92}
+.read-more{
+  margin-top:auto;
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:11px;letter-spacing:.12em;
+  background:var(--ink);padding:6px 12px;border-radius:999px;
+}
+.card.bg-sun .read-more  {color:var(--sun)}
+.card.bg-rose .read-more {color:var(--rose)}
+.card.bg-teal .read-more {color:var(--teal)}
+.card.bg-plum .read-more {color:var(--plum)}
+
+/* Modal */
+.veil{
+  position:fixed;inset:0;background:rgba(26,36,24,.65);
+  display:none;align-items:flex-start;justify-content:center;
+  padding:40px 18px;overflow-y:auto;z-index:100;
+}
+.veil.show{display:flex}
+.modal{
+  background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;
+  max-width:620px;width:100%;padding:30px 28px 28px;position:relative;margin:auto;
+}
+.modal .close{
+  position:absolute;top:12px;right:14px;background:transparent;border:0;
+  font-size:28px;line-height:1;cursor:pointer;color:var(--ink);opacity:.5;
+}
+.modal .close:hover{opacity:1}
+.modal .photo-big{
+  width:160px;height:160px;border-radius:50%;border:3px solid var(--ink);
+  background-color:var(--paper-2);background-size:cover;background-position:center top;
+  margin:0 auto 18px;display:block;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.modal h2{font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-size:36px;line-height:1;letter-spacing:.005em;text-align:center;margin-bottom:6px}
+.modal .m-school{text-align:center;font-size:14px;font-weight:600;color:var(--rose);text-transform:uppercase;letter-spacing:.08em;margin-bottom:22px}
+.modal .bio{font-size:15.5px;line-height:1.65}
+.modal .bio p{margin-bottom:12px}
+.modal .bio p:last-child{margin-bottom:0}
+
+/* Footer */
+footer.mini{margin-top:30px;padding-top:24px;border-top:1px dashed rgba(26,36,24,.25);font-size:11px;opacity:.65;text-align:center;letter-spacing:.06em}
+
+@media (max-width:520px){
+  .gallery{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+  .photo{width:110px;height:110px}
+  .name{font-size:22px}
+  .school{font-size:12px;min-height:34px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <a href="/" aria-label="Home — Parents for North Carolina Public Schools">
+      <img class="logo" src="/brand/pfmps.png" alt="Parents for North Carolina Public Schools" />
+    </a>
+  </header>
+
+  <div class="eyebrow">Our team</div>
+  <h1>The parents <span class="a">behind this.</span></h1>
+  <p class="lede">Parents from across North Carolina organizing to defeat Amendment X and defend public schools. Tap any face to read their full story.</p>
+
+  <div class="gallery" id="gallery"></div>
+
+  <footer class="mini">
+    Paid for by Parents for North Carolina Public Schools, [TREASURER NAME]
+  </footer>
+</div>
+
+<!-- Modal for full bios -->
+<div class="veil" id="veil" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="close" id="close-modal" aria-label="Close">×</button>
+    <div class="photo-big" id="m-photo"></div>
+    <h2 id="m-name"></h2>
+    <div class="m-school" id="m-school"></div>
+    <div class="bio" id="m-bio"></div>
+  </div>
+</div>
+
+<script>
+// Order: deliberately interleaved — was straight from the source docx (alphabetical-ish
+// with white parents stacked at top); reordered so the gallery reflects the team.
+// PLACEHOLDER LEADERS — replace `name`, `school`, and `bio` with your real
+// parent leaders. Photos live in `photos/<slug>.jpg` (square, ~600x600).
+const PLACEHOLDER_BIO = [
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.",
+  "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+];
+
+const LEADERS = [
+  { slug: 'lanee',    name: 'Sample Leader A', school: 'Parent · [School name] · [City]',          bio: PLACEHOLDER_BIO },
+  { slug: 'kathryn',  name: 'Sample Leader B', school: 'Parent · [School name] · [City]',          bio: PLACEHOLDER_BIO },
+  { slug: 'sarah',    name: 'Sample Leader C', school: 'Parent · [School name] · [City]',          bio: PLACEHOLDER_BIO },
+  { slug: 'latrice',  name: 'Sample Leader D', school: 'Parent · [School name] · [City]',          bio: PLACEHOLDER_BIO },
+  { slug: 'ashley',   name: 'Sample Leader E', school: 'Parent · [School name] · [City]',          bio: PLACEHOLDER_BIO },
+  { slug: 'nina',     name: 'Sample Leader F', school: 'Parent · [School name] · [City]',          bio: PLACEHOLDER_BIO },
+  { slug: 'david',    name: 'Sample Leader G', school: 'Parent · [School name] · [City]',          bio: PLACEHOLDER_BIO },
+  { slug: 'benjamin', name: 'Sample Leader H', school: 'Parent · [School name] · [City]',          bio: PLACEHOLDER_BIO },
+  { slug: 'sierra',   name: 'Sample Leader I', school: 'Parent · [School name] · [City]',          bio: PLACEHOLDER_BIO },
+  { slug: 'ellen',    name: 'Sample Leader J', school: 'Parent · [School name] · [City]',          bio: PLACEHOLDER_BIO },
+  { slug: 'jamie',    name: 'Sample Leader K', school: 'Parent · [School name] · [City]',          bio: PLACEHOLDER_BIO },
+];
+
+const gallery = document.getElementById('gallery');
+// Hand-picked color sequence — varies columns at 4-up (desktop) so no column
+// is all one color. 10 cards, 4 colors, deliberately not modulo-clean.
+const BG_ORDER = ['bg-sun','bg-plum','bg-rose','bg-teal','bg-rose','bg-teal','bg-sun','bg-plum','bg-teal','bg-rose','bg-plum'];
+gallery.innerHTML = LEADERS.map((L, i) => `
+  <div class="card ${BG_ORDER[i] || 'bg-sun'}" data-slug="${L.slug}">
+    <div class="photo" style="background-image:url('photos/${L.slug}.jpg')"></div>
+    <div class="name">${L.name}</div>
+    <div class="school">${L.school}</div>
+    <div class="read-more">Read bio →</div>
+  </div>
+`).join('');
+
+const veil = document.getElementById('veil');
+function openModal(slug){
+  const L = LEADERS.find(x => x.slug === slug);
+  if(!L) return;
+  document.getElementById('m-photo').style.backgroundImage = `url('photos/${L.slug}.jpg')`;
+  document.getElementById('m-name').textContent = L.name;
+  document.getElementById('m-school').textContent = L.school;
+  document.getElementById('m-bio').innerHTML = L.bio.map(p => `<p>${p}</p>`).join('');
+  veil.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  veil.classList.remove('show');
+  document.body.style.overflow = '';
+}
+gallery.addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if(card) openModal(card.dataset.slug);
+});
+document.getElementById('close-modal').addEventListener('click', closeModal);
+veil.addEventListener('click', e => { if(e.target === veil) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

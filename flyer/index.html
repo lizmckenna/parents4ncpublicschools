@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dismissal-line flyer · Parents for North Carolina Public Schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#E9E5CE;
+  --paper-2:#D9D5C0;
+  --ink:#1A2418;
+  --rose:#B25048;
+  --sun:#C99633;
+  --teal:#2F5E3D;
+  --plum:#3E4F6E;
+  --tangerine:#B05A2C;
+}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0;background:#666;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);font-size:14px}
+
+/* SCREEN VIEW: gray background, flyers floating */
+.screen-frame{padding:32px 16px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.screen-banner{
+  max-width:700px;text-align:center;color:white;font-size:13px;line-height:1.6;
+  background:rgba(0,0,0,0.4);padding:16px 22px;border-radius:10px;margin-bottom:12px;
+}
+.screen-banner h2{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;font-size:18px;margin:0 0 6px;letter-spacing:.04em}
+.screen-banner p{margin:6px 0}
+.screen-banner a{color:#FFD27A}
+.screen-banner code{background:rgba(255,255,255,0.12);padding:2px 6px;border-radius:4px;font-family:"JetBrains Mono",monospace;font-size:12px}
+.print-btn{
+  display:inline-block;background:#fff;color:#000;padding:9px 18px;border-radius:8px;
+  font-weight:700;text-decoration:none;border:none;cursor:pointer;font:inherit;
+}
+
+/* PAGE / FLYER (half-letter portrait: 5.5" × 8.5") */
+.page{
+  width:5.5in;height:8.5in;
+  background:var(--paper);
+  position:relative;overflow:hidden;
+  box-shadow:0 10px 40px rgba(0,0,0,0.4);
+  page-break-after:always;
+}
+
+/* Decorative paper dot pattern */
+.page::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(rgba(42,42,58,.06) 1px, transparent 1.4px),
+    radial-gradient(rgba(42,42,58,.04) 1px, transparent 1.2px);
+  background-size: 8px 8px, 14px 14px;
+  background-position: 0 0, 3px 3px;
+}
+
+.flyer-inner{position:relative;z-index:1;padding:0.4in 0.42in 0.5in;height:100%;display:flex;flex-direction:column}
+
+/* MASTHEAD */
+.masthead{display:flex;justify-content:center;margin-bottom:0.12in}
+.mh-mark{width:110px;height:110px;border-radius:50%;background-image:url('/brand/pfmps.png');background-size:cover;background-position:center;background-repeat:no-repeat;flex:0 0 110px}
+
+/* HEADLINE */
+.headline{
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;
+  letter-spacing:.005em;line-height:.86;
+  font-size:42pt;
+  margin:0.05in 0 0.06in;
+  color:var(--ink);
+}
+.headline .a{color:var(--rose)}
+.headline .b{color:var(--plum)}
+.headline .row{display:block}
+
+/* SUBHEAD / STAT */
+.stat-card{
+  background:var(--ink);color:var(--paper);
+  padding:0.10in 0.14in;border-radius:8px;margin:0.02in 0 0.12in;
+}
+.stat-card .big{font-family:"Archivo Narrow",sans-serif;font-weight:800;font-size:17pt;line-height:1.05;letter-spacing:.005em}
+.stat-card .big .pop{color:var(--sun)}
+.stat-card .sub{font-size:9pt;line-height:1.35;margin-top:5px;opacity:.92}
+
+/* QR + CTA */
+.cta-row{
+  display:grid;grid-template-columns:1.55in 1fr;gap:0.14in;
+  align-items:center;
+  background:var(--sun);
+  border:2.5px solid var(--ink);border-radius:12px;
+  padding:0.13in;margin:0 0 0.12in;
+}
+.qr-box{
+  background:#fff;border:1.5px solid var(--ink);border-radius:6px;
+  width:1.55in;height:1.55in;padding:0.04in;display:grid;place-items:center;
+}
+.qr-box img{width:100%;height:100%;display:block}
+.cta-text .scan{
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:21pt;line-height:.95;color:var(--ink);margin:0 0 6px;letter-spacing:.005em;
+}
+.cta-text .helper{font-size:9pt;line-height:1.35;color:var(--ink);font-weight:500;margin:0 0 5px}
+.cta-text .url{
+  font-family:"DM Sans",sans-serif;font-size:7.5pt;font-weight:600;
+  color:var(--ink);letter-spacing:.02em;opacity:.75;
+  word-break:break-word;
+}
+
+/* VOTE STAMP */
+.vote-stamp{
+  display:flex;align-items:stretch;gap:0.10in;margin:0 0 0.10in;
+}
+.vote-stamp .when{
+  background:var(--rose);color:#fff;
+  font-family:"Archivo Narrow",sans-serif;font-weight:800;text-transform:uppercase;
+  padding:0.14in 0.18in;border-radius:8px;text-align:center;line-height:1;
+  flex:0 0 auto;
+}
+.vote-stamp .when .day{font-size:11pt;letter-spacing:.18em;display:block;margin-bottom:4px}
+.vote-stamp .when .num{font-size:34pt;display:block;line-height:.95}
+.vote-stamp .when .mo{font-size:13pt;letter-spacing:.16em;display:block;margin-top:3px}
+.vote-stamp .msg{
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+  font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;line-height:1;
+  font-size:17pt;color:var(--ink);letter-spacing:.005em;
+}
+.vote-stamp .msg .lo{font-size:9.5pt;font-weight:500;letter-spacing:.04em;margin-top:5px;text-transform:none;color:var(--ink);opacity:.85;line-height:1.3}
+
+/* FOOTER — subtle one-line legal at the very bottom of the printable card */
+.fly-footer{
+  position:absolute;
+  left:0.42in;right:0.42in;bottom:0.12in;
+  font-size:6.5pt;line-height:1.25;color:var(--ink);
+  text-align:center;
+  font-weight:500;
+  opacity:.7;
+  letter-spacing:.02em;
+}
+.fly-footer .url{display:none}
+.vote-stamp{margin-bottom:0.32in}
+
+/* PRINT */
+@page{size:5.5in 8.5in;margin:0}
+@media print{
+  html,body{background:#fff}
+  .screen-frame{padding:0;gap:0}
+  .screen-banner,.print-btn{display:none !important}
+  .page{box-shadow:none;width:5.5in;height:8.5in}
+}
+
+/* PFMPS logo override — swap CSS-drawn circle for the real PNG logo + enlarge sitewide */
+.mark, .logo .mark, .mini-nav .mark,
+header.brand .logo, .brand-mark {
+  background-image: url('/brand/logo-circle-256.png') !important;
+  background-color: transparent !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+  width: 160px !important;
+  height: 160px !important;
+  flex: 0 0 160px !important;
+}
+.mini-nav .mark { width: 130px !important; height: 130px !important; flex: 0 0 130px !important; }
+.mh-mark {
+  background-image: url('/brand/pfmps.png') !important;
+  background-color: transparent !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  width: 110px !important;
+  height: 110px !important;
+  flex: 0 0 110px !important;
+}
+.mark::before, .mark::after,
+.logo .mark::before, .logo .mark::after,
+.mini-nav .mark::before, .mini-nav .mark::after,
+.mh-mark::before, .mh-mark::after,
+header.brand .logo::before, header.brand .logo::after,
+header.brand .logo .ring, header.brand .logo .dot,
+.brand-mark::before, .brand-mark::after {
+  display: none !important;
+  background: transparent !important;
+}
+/* Hide brand-name text next to the logo sitewide */
+.logo .name, header.brand .brand-name, .mini-nav .name, nav.top .brand-name { display: none !important; }
+</style>
+<link rel="icon" href="/brand/logo-circle-96.png" type="image/png">
+</head>
+<body>
+<div class="screen-frame">
+  <div class="screen-banner">
+    <h2>Dismissal-line flyer · half-letter (5.5″ × 8.5″)</h2>
+    <p>Print at 100% on letter paper, two-up. Cut in half along the long edge → 2 flyers per page.</p>
+    <p>QR code points to <code>parents4ncpublicschools.org/remind-me/?src=flyer</code> so signups from this flyer are tracked.</p>
+    <p><button class="print-btn" onclick="window.print()">Print this page</button></p>
+  </div>
+
+  <!-- FLYER -->
+  <div class="page">
+    <div class="flyer-inner">
+
+      <div class="masthead">
+        <div class="mh-mark" aria-hidden="true"></div>
+      </div>
+
+      <h1 class="headline">
+        <span class="row">Our <span class="a">schools</span></span>
+        <span class="row">are <span class="b">on the</span></span>
+        <span class="row">ballot.</span>
+      </h1>
+
+      <div class="stat-card">
+        <div class="big" id="stat-big">Amendment X could cut <span class="pop">$X.X billion</span> from NC public schools.</div>
+        <div class="sub" id="stat-sub">Urban, suburban, small town, and rural — ALL of our schools lose big. The vote is [ELECTION DATE].</div>
+      </div>
+
+      <div class="cta-row">
+        <div class="qr-box">
+          <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?data=https%3A%2F%2Fparents4mopublicschools.org%2Fremind-me%2F%3Fsrc%3Dflyer&size=600x600&margin=0&ecc=H" alt="QR to parents4ncpublicschools.org/remind-me/" />
+        </div>
+        <div class="cta-text">
+          <div class="scan">Scan it.<br/>Vote no.</div>
+          <div class="helper">3 texts: early voting, day before, day of. Reply <strong>VOTED</strong> to stop.</div>
+          <div class="url">parents4ncpublicschools.org/remind-me</div>
+        </div>
+      </div>
+
+      <div class="vote-stamp">
+        <div class="when">
+          <span class="day">Tuesday</span>
+          <span class="num">4</span>
+          <span class="mo">Aug 2026</span>
+        </div>
+        <div class="msg">
+          Vote <span class="a" style="color:var(--rose)">no</span> on Amendment X.
+          <span class="lo">Polls open 6am — 7pm. Bring a friend.</span>
+        </div>
+      </div>
+
+      <div class="fly-footer">
+        Paid for by Parents for North Carolina Public Schools, [TREASURER NAME]
+        <span class="url">parents4ncpublicschools.org</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// District-tailored flyer: ?d=<District Name> customizes the stat-card subline + QR src tag.
+// Falls through to the statewide default if no district param or data unavailable.
+(async function(){
+  const dParam = new URLSearchParams(location.search).get('d');
+  if (!dParam) return;
+  let districts;
+  try {
+    const r = await fetch('/data/districts.json');
+    districts = await r.json();
+  } catch(_) { return; }
+  const d = districts.find(x => x.name.toLowerCase() === dParam.toLowerCase());
+  if (!d) return;
+
+  // Custom stat-card — district-tailored variant puts the MBP-estimated cut as the dramatic headline.
+  const big = document.getElementById('stat-big');
+  const sub = document.getElementById('stat-sub');
+  if (d.est_cut != null) {
+    const cutDollars = '$' + Math.round(d.est_cut).toLocaleString('en-US');
+    if (big) big.innerHTML = '<strong>' + d.name + '</strong> could lose <span class="pop">' + cutDollars + '</span> in state funding if Amendment X passes.';
+    if (sub) sub.innerHTML = "Source: North Carolina Budget Project district analysis. The vote is [ELECTION DATE].";
+  } else {
+    // Fallback: per-student state share (for the few districts not in MBP analysis)
+    const stateDollars = '$' + Math.round(d.state).toLocaleString('en-US');
+    if (big) big.innerHTML = '<strong>' + d.name + '</strong> relies on <span class="pop">' + stateDollars + '</span> per student from the state.';
+    if (sub) sub.innerHTML = "That's the funding Amendment X would cut. The vote is [ELECTION DATE].";
+  }
+
+  // Custom QR code with district slug for tracking
+  const slug = d.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const qrTarget = 'https://parents4ncpublicschools.org/remind-me/?src=flyer-' + slug;
+  const qr = document.getElementById('qr-img');
+  if (qr) {
+    qr.src = 'https://api.qrserver.com/v1/create-qr-code/?data=' + encodeURIComponent(qrTarget) + '&size=600x600&margin=0&ecc=H';
+    qr.alt = 'QR to ' + qrTarget;
+  }
+
+  // Update tab title + screen banner
+  document.title = d.name + ' flyer · Parents for NC Public Schools';
+  const banner = document.querySelector('.screen-banner h2');
+  if (banner) banner.textContent = d.name + ' flyer · half-letter (5.5″ × 8.5″)';
+  const bannerP = document.querySelector('.screen-banner p');
+  if (bannerP) bannerP.innerHTML = 'Customized for <strong>' + d.name + '</strong>. Print at 100% on letter paper, two-up. Cut in half along the long edge → 2 flyers per page.';
+})();
+</script>
+</body>
+</html>

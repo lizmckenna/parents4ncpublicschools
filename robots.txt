@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /organize-mo-2026-j8m4qx/

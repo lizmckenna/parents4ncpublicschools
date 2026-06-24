@@ -1,0 +1,53 @@
+[
+  {
+    "name": "Sample County Schools",
+    "total": 18500,
+    "federal": 1700,
+    "local": 7200,
+    "state": 9600,
+    "pct_federal": 0.092,
+    "pct_local": 0.389,
+    "pct_state": 0.519,
+    "est_cut": 4500000,
+    "est_cut_pct": 0.18,
+    "est_cut_per_ada": 1800,
+    "teachers": 120,
+    "support_staff": 75,
+    "ada": 2500,
+    "total_district_budget": 25000000
+  },
+  {
+    "name": "Capital City Public Schools",
+    "total": 22000,
+    "federal": 2400,
+    "local": 11000,
+    "state": 8600,
+    "pct_federal": 0.109,
+    "pct_local": 0.5,
+    "pct_state": 0.391,
+    "est_cut": 8200000,
+    "est_cut_pct": 0.15,
+    "est_cut_per_ada": 1640,
+    "teachers": 240,
+    "support_staff": 150,
+    "ada": 5000,
+    "total_district_budget": 55000000
+  },
+  {
+    "name": "Mountain Region Schools",
+    "total": 16800,
+    "federal": 2100,
+    "local": 5800,
+    "state": 8900,
+    "pct_federal": 0.125,
+    "pct_local": 0.345,
+    "pct_state": 0.53,
+    "est_cut": 2900000,
+    "est_cut_pct": 0.21,
+    "est_cut_per_ada": 2070,
+    "teachers": 75,
+    "support_staff": 45,
+    "ada": 1400,
+    "total_district_budget": 13800000
+  }
+]

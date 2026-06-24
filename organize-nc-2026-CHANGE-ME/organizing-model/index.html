@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Our Organizing Model — Parents for North Carolina Public Schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#E9E5CE;
+  --paper-2:#DCD7BB;
+  --ink:#1A2418;
+  --rose:#B25048;       /* brick */
+  --sun:#C99633;        /* ochre */
+  --teal:#2F5E3D;       /* forest green */
+  --plum:#3E4F6E;       /* slate-blue */
+  --tangerine:#B05A2C;  /* warm orange */
+  --sky:#335A78;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+  font-family:"DM Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(rgba(26,36,24,.05) 1px, transparent 1.4px),
+    radial-gradient(rgba(26,36,24,.035) 1px, transparent 1.2px);
+  background-size: 7px 7px, 13px 13px;
+  background-position: 0 0, 3px 3px;
+}
+svg{display:block}
+.display{font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.01em;font-weight:700;line-height:.95}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 36px}
+@media (max-width:720px){.wrap{padding:0 20px}}
+
+/* ───── Masthead ───── */
+.masthead{padding:54px 0 10px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;
+  color:var(--ink);opacity:.62;margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--teal);opacity:.9}
+.masthead h1{
+  font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;font-weight:700;
+  font-size:clamp(46px,7vw,92px);line-height:.9;letter-spacing:.005em;margin:0;
+}
+.masthead h1 .a{color:var(--teal)}
+.masthead h1 .b{color:var(--rose)}
+.masthead .sub{font-size:19px;max-width:60ch;margin:18px 0 0;opacity:.85}
+.rule{height:3px;background:var(--ink);margin:34px 0 0;position:relative}
+.rule::after{content:"";position:absolute;left:0;top:0;width:120px;height:3px;background:var(--sun)}
+
+/* ───── Section frame ───── */
+.section{padding:56px 0 30px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-bottom:14px}
+.sec-tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--ink);opacity:.5}
+.sec-head h2{
+  font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;font-weight:700;
+  font-size:clamp(32px,4.6vw,56px);line-height:.92;letter-spacing:.005em;margin:4px 0 0;
+}
+.sec-head .note{font-size:15px;max-width:42ch;opacity:.8;text-align:right}
+@media (max-width:680px){.sec-head .note{text-align:left}}
+
+/* ───── FUNNEL ───── */
+.funnel-frame{
+  margin-top:30px;border:2.5px solid var(--ink);border-radius:24px;
+  background:rgba(255,255,255,.18);padding:30px 30px 34px;position:relative;overflow:hidden;
+}
+.funnel-body{display:flex;gap:26px;align-items:stretch}
+
+/* vertical temperature gauge */
+.temp{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:2px 0}
+.temp .cap{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.62;text-align:center;line-height:1.25;max-width:66px}
+.temp .gauge{flex:1;display:flex;align-items:stretch;gap:9px;min-height:0}
+.temp .bar{width:11px;border-radius:999px;
+  background:linear-gradient(to bottom,var(--sky),var(--teal),var(--sun),var(--tangerine),var(--rose))}
+.temp .axis{writing-mode:vertical-rl;text-orientation:mixed;font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.2em;opacity:.5;align-self:center}
+
+/* the funnel */
+.funnel{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.band{
+  width:100%;min-height:120px;display:flex;align-items:center;justify-content:center;
+  background:var(--c);color:var(--tx);position:relative;
+  clip-path:polygon(var(--tl) 0%, calc(100% - var(--tl)) 0%, calc(100% - var(--bl)) 100%, var(--bl) 100%);
+}
+.band.b1{--c:var(--sky);--tx:var(--paper);--tl:0%;--bl:5%}
+.band.b2{--c:var(--teal);--tx:var(--paper);--tl:5%;--bl:10%}
+.band.b3{--c:var(--sun);--tx:var(--ink);--tl:10%;--bl:15%}
+.band.b4{--c:var(--tangerine);--tx:var(--paper);--tl:15%;--bl:20%}
+
+.bcontent{max-width:380px;width:100%;padding:10px 26px;text-align:center;
+  display:flex;flex-direction:column;gap:6px;align-items:center}
+.bhead{display:flex;align-items:center;gap:11px;justify-content:center}
+.bnum{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.24);
+  display:grid;place-items:center;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:16px}
+.bttl{font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;font-weight:700;
+  font-size:27px;line-height:1;letter-spacing:.01em;white-space:nowrap}
+.bpurpose{font-size:13.5px;font-weight:500;line-height:1.35;margin:0;opacity:.95}
+.bchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:2px}
+.bchips span{font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.42);color:inherit}
+.band.b3 .bnum{background:rgba(26,36,24,.16);color:var(--ink)}
+.band.b3 .bchips span{background:rgba(26,36,24,.07);border-color:rgba(26,36,24,.32)}
+
+/* checkpoint pill on a seam */
+.seam{
+  position:relative;z-index:5;margin:-14px auto;
+  background:var(--paper);border:2px solid var(--ink);border-radius:999px;
+  padding:7px 15px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  display:inline-flex;align-items:center;gap:8px;box-shadow:3px 3px 0 rgba(26,36,24,.18)}
+.seam::before{content:"↓";font-size:13px;opacity:.7}
+
+/* spout */
+.spout{width:100%;height:48px;position:relative}
+.spout::before{content:"";position:absolute;inset:0;background:var(--rose);
+  clip-path:polygon(20% 0%, 80% 0%, 58% 100%, 42% 100%)}
+
+/* teams output */
+.teams{
+  width:100%;background:var(--ink);color:var(--paper);
+  border-radius:18px;padding:24px 28px;position:relative;overflow:hidden;
+  box-shadow:8px 9px 0 var(--rose);margin-top:4px}
+.teams .rays{position:absolute;top:0;right:0;width:240px;height:100%;opacity:.16;pointer-events:none}
+.teams .tkicker{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--sun);margin-bottom:7px;position:relative}
+.teams .thead{display:flex;align-items:center;gap:14px;position:relative}
+.teams .tnum{width:36px;height:36px;border-radius:9px;background:var(--rose);color:var(--paper);
+  display:grid;place-items:center;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:18px}
+.teams h3{font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;font-weight:700;
+  font-size:34px;line-height:1;margin:0;flex:1}
+.teams .tarrow{font-size:30px;color:var(--sun);line-height:1}
+.teams .tpurpose{font-size:15px;font-weight:500;margin:11px 0 0;opacity:.92;position:relative}
+.teams .tchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px;position:relative}
+.teams .tchips span{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.32)}
+
+@media (max-width:880px){
+  .funnel-body{gap:14px}
+  .band{clip-path:none;border-radius:14px;min-height:auto;margin-bottom:10px}
+  .bcontent{max-width:none;text-align:left;align-items:flex-start;padding:18px 20px}
+  .bhead{justify-content:flex-start}
+  .bchips{justify-content:flex-start}
+  .spout{display:none}
+  .seam{margin:2px 0 12px}
+  .temp .axis{display:none}
+  .temp{gap:8px}
+  .teams .tchips span{white-space:normal}
+}
+
+/* ───── SNOWFLAKE ───── */
+.snow-frame{
+  margin-top:30px;border:2.5px solid var(--ink);border-radius:24px;
+  background:rgba(255,255,255,.18);padding:18px;position:relative;
+}
+#snowflake{width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:6px;padding:6px 8px 2px;justify-content:center}
+.legend .item{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.legend .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}
+.snow-cap{text-align:center;font-size:13.5px;opacity:.72;margin:4px auto 2px;max-width:60ch}
+
+/* ───── Footer ───── */
+footer{margin-top:48px;padding:34px 0 40px;border-top:2px dashed rgba(26,36,24,.28)}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .mark{font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;font-weight:700;font-size:20px;letter-spacing:.01em}
+footer .mark .a{color:var(--teal)}
+footer .meta{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;opacity:.55}
+
+@media print{
+  body{background:#fff}
+  .band{clip-path:none;break-inside:avoid}
+  .teams{box-shadow:none;break-inside:avoid}
+}
+
+/* PFMPS logo override — swap CSS-drawn circle for the real PNG logo + enlarge sitewide */
+.mark, .logo .mark, .mini-nav .mark,
+header.brand .logo, .brand-mark {
+  background-image: url('/brand/logo-circle-256.png') !important;
+  background-color: transparent !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+  width: 160px !important;
+  height: 160px !important;
+  flex: 0 0 160px !important;
+}
+.mini-nav .mark { width: 130px !important; height: 130px !important; flex: 0 0 130px !important; }
+.mh-mark {
+  background-image: url('/brand/logo-circle-256.png') !important;
+  background-color: transparent !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: none !important;
+  border: 0 !important;
+}
+.mark::before, .mark::after,
+.logo .mark::before, .logo .mark::after,
+.mini-nav .mark::before, .mini-nav .mark::after,
+.mh-mark::before, .mh-mark::after,
+header.brand .logo::before, header.brand .logo::after,
+header.brand .logo .ring, header.brand .logo .dot,
+.brand-mark::before, .brand-mark::after {
+  display: none !important;
+  background: transparent !important;
+}
+/* Hide brand-name text next to the logo sitewide */
+.logo .name, header.brand .brand-name, .mini-nav .name, nav.top .brand-name { display: none !important; }
+
+/* Exclude footer .mark from the global logo override — it's a text mark, not a logo slot */
+footer .mark {
+  background-image: none !important;
+  background-color: transparent !important;
+  width: auto !important;
+  height: auto !important;
+  flex: initial !important;
+}
+</style>
+<link rel="icon" href="/brand/logo-circle-96.png" type="image/png">
+</head>
+<body>
+
+<div class="wrap" style="padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
+  <a href="../" style="display:inline-block;font-family:'Archivo Narrow',sans-serif;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#1A2418;opacity:.65;text-decoration:none">← Organizing toolkit</a>
+  <a href="/" style="display:inline-block;font-family:'Archivo Narrow',sans-serif;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#1A2418;opacity:.65;text-decoration:none">Parents for North Carolina Public Schools →</a>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Parents for North Carolina Public Schools · Internal</div>
+    <h1 class="display">Our <span class="a">Organizing</span> <span class="b">Model</span></h1>
+    <p class="sub">How we bring new people into the fight, develop them into leaders, and organize into teams that build power across the state.</p>
+    <div class="rule"></div>
+  </div>
+</header>
+
+<!-- ════ SECTION 1: PIPELINE ════ -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">01 — People Flow</div>
+        <h2 class="display">The People Pipeline</h2>
+      </div>
+      <p class="note">Every stage is an invitation to go deeper. We meet people broadly, then walk them up the ladder toward leadership.</p>
+    </div>
+
+    <div class="funnel-frame">
+      <div class="funnel-body">
+        <div class="temp" aria-hidden="true">
+          <span class="cap">Broad<br/>intake</span>
+          <div class="gauge">
+            <span class="bar"></span>
+            <span class="axis">Deepening commitment</span>
+          </div>
+          <span class="cap">Committed<br/>leaders</span>
+        </div>
+
+        <div class="funnel">
+          <div class="band b1"><div class="bcontent">
+            <div class="bhead"><span class="bnum">01</span><span class="bttl">On-Ramps</span></div>
+            <p class="bpurpose">Find new people and invite them in.</p>
+            <div class="bchips"><span>Online ads</span><span>Dismissal flyers</span><span>Social media</span></div>
+          </div></div>
+
+          <div class="band b2"><div class="bcontent">
+            <div class="bhead"><span class="bnum">02</span><span class="bttl">Nets</span></div>
+            <p class="bpurpose">Bring lots of new people into the fight — what's on the line, their stakes, our plan.</p>
+            <div class="bchips"><span>Mass absorption calls</span><span>Biweekly</span><span>Visibility actions</span></div>
+          </div></div>
+
+          <div class="seam">Follow-up calls &amp; 1:1s</div>
+
+          <div class="band b3"><div class="bcontent">
+            <div class="bhead"><span class="bnum">03</span><span class="bttl">Funnels</span></div>
+            <p class="bpurpose">Invite people into deeper action — and test for leadership.</p>
+            <div class="bchips"><span>Parent Power Camp</span><span>Trainings</span><span>Power engagements</span></div>
+          </div></div>
+
+          <div class="band b4"><div class="bcontent">
+            <div class="bhead"><span class="bnum">04</span><span class="bttl">Sharpeners</span></div>
+            <p class="bpurpose">Develop people into organizers — clear about self-interest &amp; power.</p>
+            <div class="bchips"><span>Self-interest &amp; power</span><span>1:1s &amp; house mtgs</span><span>Research mtgs &amp; action roles</span></div>
+          </div></div>
+
+          <div class="spout"></div>
+
+          <div class="teams">
+            <svg class="rays" viewBox="0 0 240 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+              <g stroke="var(--sun)" stroke-width="3" stroke-linecap="round">
+                <line x1="248" y1="60" x2="150" y2="6"></line>
+                <line x1="248" y1="60" x2="150" y2="34"></line>
+                <line x1="248" y1="60" x2="150" y2="60"></line>
+                <line x1="248" y1="60" x2="150" y2="86"></line>
+                <line x1="248" y1="60" x2="150" y2="114"></line>
+              </g>
+            </svg>
+            <div class="tkicker">★ The result</div>
+            <div class="thead"><span class="tnum">05</span><h3>Teams</h3><span class="tarrow">↗</span></div>
+            <p class="tpurpose">Leaders organizing others — scaled action.</p>
+            <div class="tchips"><span>Regions → Districts → Schools</span><span>Demonstrate &amp; build power in public</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SECTION 2: SNOWFLAKE ════ -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">02 — No on X Structure</div>
+        <h2 class="display">Team Structure</h2>
+      </div>
+      <p class="note">A statewide core team of regional leads, with regional teams branching into district and school teams — and more emerging as leaders step up.</p>
+    </div>
+
+    <div class="snow-frame">
+      <svg id="snowflake" viewBox="0 0 1160 960" role="img"
+           aria-label="Radial team structure: Statewide Core Team at center connecting to regional teams, which branch to district and school teams."></svg>
+      <div class="legend">
+        <span class="item"><span class="dot" style="background:var(--teal)"></span>[City 1] metro</span>
+        <span class="item"><span class="dot" style="background:var(--plum)"></span>[City 2] metro</span>
+        <span class="item"><span class="dot" style="background:var(--sun)"></span>Outstate</span>
+        <span class="item"><span class="dot" style="background:var(--tangerine);border-style:dashed"></span>Emerging</span>
+      </div>
+      <p class="snow-cap">Small satellite circles represent district and school teams under each regional team.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="mark">Parents for <span class="a">North Carolina</span> Public Schools</div>
+      <div class="meta">Internal organizing model · more coming soon</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const svg = document.getElementById('snowflake');
+  const NS = 'http://www.w3.org/2000/svg';
+  const cx = 580, cy = 470, R = 296, coreR = 96, nodeR = 58;
+
+  const C = {
+    ink: getCss('--ink'), paper: getCss('--paper'),
+    teal: getCss('--teal'), plum: getCss('--plum'),
+    sun: getCss('--sun'), tang: getCss('--tangerine'), rose: getCss('--rose'),
+  };
+  function getCss(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  // pick legible text color for a given fill
+  function lum(hex){ hex=hex.replace('#',''); if(hex.length===3) hex=hex.split('').map(c=>c+c).join('');
+    const r=parseInt(hex.slice(0,2),16)/255, g=parseInt(hex.slice(2,4),16)/255, b=parseInt(hex.slice(4,6),16)/255;
+    return 0.299*r+0.587*g+0.114*b; }
+  function textOn(hex){ return lum(hex) > 0.58 ? C.ink : C.paper; }
+
+  // angle: compass degrees (0 = up/N, 90 = E/right, 180 = S, 270 = W)
+  const regions = [
+    { lines:['St. Jo','Team'],            angle:352, cluster:'tang', emerging:true },
+    { lines:['NKC','Team'],               angle:306, cluster:'teal', sub:'District teams (1–3)', subN:3, subSide:'out' },
+    { lines:['KC','Team'],                angle:262, cluster:'teal', sub:'School teams (10–20)', subN:6, subSide:'out' },
+    { lines:['E. Jack','Team'],           angle:220, cluster:'teal', sub:'District teams (3–6)', subN:4, subSide:'out' },
+    { lines:['[City 5]','Team'],       angle:192, cluster:'sun' },
+    { lines:['Columbia','Team'],          angle:164, cluster:'sun' },
+    { lines:['[City 3]','Team'],       angle:120, cluster:'plum', sub:'District teams (2–4)', subN:3, subSide:'out' },
+    { lines:['[City 2]','County','Team'],angle:80,  cluster:'plum', sub:'District teams (2–6)', subN:4, subSide:'out' },
+    { lines:['[City 2]','City','Team'],  angle:40,  cluster:'plum' },
+  ];
+  const clusterColor = { teal:C.teal, plum:C.plum, sun:C.sun, tang:C.tang };
+
+  function pt(angle, r){
+    const a = angle * Math.PI/180;
+    return { x: cx + r*Math.sin(a), y: cy - r*Math.cos(a) };
+  }
+  function el(name, attrs){
+    const e = document.createElementNS(NS, name);
+    for(const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function frag(){ return document.createDocumentFragment(); }
+
+  const gLinks = el('g',{}), gSat = el('g',{}), gNodes = el('g',{});
+
+  regions.forEach((rg, i) => {
+    const n = pt(rg.angle, R);
+    const col = clusterColor[rg.cluster];
+    const a = rg.angle * Math.PI/180;
+    const ux = Math.sin(a), uy = -Math.cos(a);     // outward unit
+    const px = Math.cos(a), py = Math.sin(a);       // perpendicular unit
+
+    // core -> node connector (gentle curve)
+    const start = pt(rg.angle, coreR + 2);
+    const end   = pt(rg.angle, R - nodeR - 2);
+    const mx = (start.x+end.x)/2 + px*(i%2?22:-22);
+    const my = (start.y+end.y)/2 + py*(i%2?22:-22);
+    gLinks.appendChild(el('path',{
+      d:`M${start.x},${start.y} Q${mx},${my} ${end.x},${end.y}`,
+      fill:'none', stroke:C.ink, 'stroke-width':2.4, opacity:0.55
+    }));
+
+    // satellites (district / school teams)
+    if(rg.sub){
+      const base = R + nodeR + 18;
+      const spread = Math.min(rg.subN, 6);
+      for(let k=0;k<spread;k++){
+        const off = (k - (spread-1)/2) * 26;
+        const sx = cx + ux*base + px*off;
+        const sy = cy + uy*base + py*off;
+        gSat.appendChild(el('line',{
+          x1:n.x + ux*nodeR, y1:n.y + uy*nodeR, x2:sx, y2:sy,
+          stroke:C.ink, 'stroke-width':1.6, opacity:0.45
+        }));
+        gSat.appendChild(el('circle',{ cx:sx, cy:sy, r:10, fill:col, stroke:C.ink, 'stroke-width':1.6, opacity:0.96 }));
+      }
+      // sub label
+      const lx = cx + ux*(base+34) ;
+      const ly = cy + uy*(base+34);
+      const onRight = ux >= 0;
+      const t = el('text',{
+        x:lx, y:ly, 'text-anchor': onRight?'start':'end',
+        'font-family':'"DM Sans",sans-serif', 'font-size':14, 'font-weight':600, fill:C.ink, opacity:0.78
+      });
+      t.textContent = rg.sub;
+      gSat.appendChild(t);
+    }
+
+    // node circle (shaded fill, white/ink label)
+    const tcol = textOn(col);
+    gNodes.appendChild(el('circle',{
+      cx:n.x, cy:n.y, r:nodeR, fill:col, stroke:C.ink, 'stroke-width': rg.emerging ? 3 : 3.5,
+      'stroke-dasharray': rg.emerging ? '8 6' : '0'
+    }));
+    // node label
+    const lh = 19;
+    const startY = n.y - (rg.lines.length-1)*lh/2 + 6;
+    const txt = el('text',{
+      'text-anchor':'middle','font-family':'"Archivo Narrow",sans-serif',
+      'font-weight':700,'font-size':19,'text-transform':'uppercase',fill:tcol
+    });
+    rg.lines.forEach((ln, li) => {
+      const ts = el('tspan',{ x:n.x, y:startY + li*lh });
+      ts.textContent = ln.toUpperCase();
+      txt.appendChild(ts);
+    });
+    gNodes.appendChild(txt);
+    if(rg.emerging){
+      const q = el('text',{ x:n.x, y:n.y+nodeR-6, 'text-anchor':'middle',
+        'font-family':'"DM Sans",sans-serif','font-size':12,'font-weight':600,fill:tcol, opacity:0.85 });
+      q.textContent='(emerging)';
+      gNodes.appendChild(q);
+    }
+  });
+
+  // core node (coral / brick)
+  gNodes.appendChild(el('circle',{ cx:cx, cy:cy, r:coreR, fill:C.rose, stroke:C.ink, 'stroke-width':4 }));
+  gNodes.appendChild(el('circle',{ cx:cx, cy:cy, r:coreR-9, fill:'none', stroke:C.paper, 'stroke-width':1.4, opacity:0.5 }));
+  const coreLines = ['Statewide','Core Team'];
+  const coreTxt = el('text',{ 'text-anchor':'middle','font-family':'"Archivo Narrow",sans-serif',
+    'font-weight':700,'font-size':27,fill:C.paper });
+  coreLines.forEach((ln,i)=>{
+    const ts = el('tspan',{ x:cx, y:cy - 8 + i*27 });
+    ts.textContent = ln.toUpperCase();
+    coreTxt.appendChild(ts);
+  });
+  gNodes.appendChild(coreTxt);
+  const coreSub = el('text',{ x:cx, y:cy+46,'text-anchor':'middle',
+    'font-family':'"DM Sans",sans-serif','font-size':13,'font-weight':500,fill:C.paper,opacity:0.85 });
+  coreSub.textContent = 'all regional team leads';
+  gNodes.appendChild(coreSub);
+
+  // "more teams emerge" note in open space (bottom center)
+  const note = el('text',{ x:580, y:905,'text-anchor':'middle',
+    'font-family':'"Archivo Narrow",sans-serif','font-weight':700,'font-size':22,fill:C.ink,opacity:0.55 });
+  note.textContent = 'MORE REGIONAL TEAMS AS LEADERS EMERGE';
+  gNodes.appendChild(note);
+
+  svg.appendChild(gLinks);
+  svg.appendChild(gSat);
+  svg.appendChild(gNodes);
+})();
+</script>
+
+</body>
+</html>
